@@ -8,9 +8,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     body {
       font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
       background-color: #100c0a;
@@ -26,29 +24,20 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       backdrop-filter: blur(10px);
     }
-    .glass-card:hover {
-      border-color: rgba(245, 158, 11, 0.36);
-    }
+    .glass-card:hover { border-color: rgba(245, 158, 11, 0.36); }
     .ember-btn {
       background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #dc2626 100%);
       box-shadow: 0 6px 20px rgba(234, 88, 12, 0.35);
     }
-    .ember-btn:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 8px 24px rgba(234, 88, 12, 0.48);
-    }
+    .ember-btn:hover { filter: brightness(1.08); box-shadow: 0 8px 24px rgba(234, 88, 12, 0.48); }
     .hero-mask {
       background: linear-gradient(to top, #100c0a 0%, rgba(16, 12, 10, 0.72) 45%, rgba(16, 12, 10, 0.32) 100%);
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #14100e; }
     ::-webkit-scrollbar-thumb { background: #44332a; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #6b4c39; }
-    .modal-backdrop {
-      background: rgba(6, 4, 3, 0.78);
-      backdrop-filter: blur(6px);
-    }
+    .modal-backdrop { background: rgba(6, 4, 3, 0.78); backdrop-filter: blur(6px); }
   </style>
 </head>
 <body class="antialiased overflow-x-hidden">
@@ -73,14 +62,17 @@
 
       <!-- Desktop Tabs -->
       <nav class="hidden md:flex items-center gap-1 bg-stone-900/80 p-1 rounded-xl border border-stone-800">
-        <button data-tab="lobby" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+        <button data-tab="lobby" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
           <i data-lucide="swords" class="w-4 h-4"></i>遠征團大廳
         </button>
-        <button data-tab="mine" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+        <button data-tab="mine" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
           <i data-lucide="calendar-check" class="w-4 h-4"></i>我的報名 / 開團
         </button>
-        <button data-tab="gas" class="tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
-          <i data-lucide="database" class="w-4 h-4"></i>試算表結構與部署
+        <button data-tab="profile" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+          <i data-lucide="user-cog" class="w-4 h-4"></i>個人資料
+        </button>
+        <button data-tab="gas" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+          <i data-lucide="database" class="w-4 h-4"></i>試算表部署
         </button>
       </nav>
 
@@ -90,14 +82,17 @@
 
     <!-- Mobile Tabs -->
     <div class="md:hidden border-t border-stone-800/80 px-2 py-1.5 flex items-center justify-around gap-1 bg-[#140f0d]">
-      <button data-tab="lobby" class="tab-btn-mobile flex-1 py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1">
+      <button data-tab="lobby" class="tab-btn-mobile flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1">
         <i data-lucide="swords" class="w-3.5 h-3.5"></i>大廳
       </button>
-      <button data-tab="mine" class="tab-btn-mobile flex-1 py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1">
-        <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>我的
+      <button data-tab="mine" class="tab-btn-mobile flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1">
+        <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>團務
       </button>
-      <button data-tab="gas" class="tab-btn-mobile flex-1 py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1">
-        <i data-lucide="database" class="w-3.5 h-3.5"></i>試算表教學
+      <button data-tab="profile" class="tab-btn-mobile flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1">
+        <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>個人
+      </button>
+      <button data-tab="gas" class="tab-btn-mobile flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1">
+        <i data-lucide="database" class="w-3.5 h-3.5"></i>部署
       </button>
     </div>
   </header>
@@ -123,7 +118,7 @@
               集結你的遠征隊，踏入熔岩祭壇
             </h1>
             <p class="text-sm sm:text-base text-stone-300 mt-1.5 leading-relaxed">
-              支援會員註冊登入、團長開團設定炎盔／技能書規則、自動計算正取與候補遞補，資料即時寫入 Google 試算表。
+              註冊僅需帳號密碼，每個帳號可建立最多 3 支角色自由報名，支援自動正取／候補遞補與 Google 試算表資料庫。
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -178,126 +173,104 @@
       <div id="mineContent"></div>
     </section>
 
-    <!-- TAB 3: GOOGLE SHEETS SCHEMA & DEPLOY GUIDE -->
+    <!-- TAB 3: PROFILE (CHANGE PASSWORD + MAX 3 CHARACTERS) -->
+    <section id="view-profile" class="hidden space-y-6">
+      <div id="profileContent"></div>
+    </section>
+
+    <!-- TAB 4: GOOGLE SHEETS SCHEMA & DEPLOY GUIDE -->
     <section id="view-gas" class="hidden space-y-6">
       <div class="glass-card rounded-2xl p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-bold text-amber-100 flex items-center gap-2">
               <i data-lucide="sheet" class="w-5 h-5 text-emerald-400"></i>
-              Google 試算表資料庫架構（3 張工作表）
+              Google 試算表資料庫架構（4 張工作表）
             </h2>
             <p class="text-sm text-stone-400 mt-1">
-              部署後執行 <code class="text-amber-300 bg-stone-800 px-1.5 py-0.5 rounded">initSheets()</code> 即可自動建立下列所有欄位與樣式。
+              部署後執行 <code class="text-amber-300 bg-stone-800 px-1.5 py-0.5 rounded">initSheets()</code> 會自動建立下列 4 張表與預設管理員帳號 <code class="text-amber-300 bg-stone-800 px-1.5 py-0.5 rounded">admin</code>（密碼 <code class="text-amber-300 bg-stone-800 px-1.5 py-0.5 rounded">2468</code>）。
             </p>
           </div>
           <span class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 w-fit">
             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-            密碼採用 SHA-256 + 隨機鹽值雜湊
+            密碼 SHA-256 + 鹽值雜湊
           </span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-2">
-          <!-- Users Schema -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 pt-2">
           <div class="bg-stone-900/75 border border-stone-800 rounded-xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-bold text-amber-300 text-sm">1. Users（會員帳號表）</span>
-              <span class="text-[11px] text-stone-400">9 欄位</span>
+              <span class="font-bold text-amber-300 text-sm">1. Users（帳號表）</span>
+              <span class="text-[11px] text-stone-400">7 欄</span>
             </div>
-            <ul class="text-xs text-stone-300 space-y-1.5 font-mono">
-              <li><span class="text-amber-200">userId</span> — 唯一會員碼</li>
-              <li><span class="text-amber-200">username</span> — 登入帳號（唯一）</li>
+            <ul class="text-xs text-stone-300 space-y-1 font-mono">
+              <li><span class="text-amber-200">userId</span> — 會員識別碼</li>
+              <li><span class="text-amber-200">username</span> — 帳號（不可改）</li>
               <li><span class="text-amber-200">passwordHash</span> — 雜湊密碼</li>
               <li><span class="text-amber-200">salt</span> — 隨機鹽值</li>
-              <li><span class="text-amber-200">ign</span> — 預設遊戲角色 ID</li>
-              <li><span class="text-amber-200">job</span> — 職業（黑騎士/主教等）</li>
-              <li><span class="text-amber-200">level</span> — 角色等級</li>
+              <li><span class="text-amber-200">role</span> — user / admin</li>
               <li><span class="text-amber-200">discordId</span> — Discord ID</li>
               <li><span class="text-amber-200">createdAt</span> — 註冊時間</li>
             </ul>
           </div>
 
-          <!-- Raids Schema -->
           <div class="bg-stone-900/75 border border-stone-800 rounded-xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-bold text-orange-300 text-sm">2. Raids（遠征團資料表）</span>
-              <span class="text-[11px] text-stone-400">19 欄位</span>
+              <span class="font-bold text-sky-300 text-sm">2. Characters（角色表）</span>
+              <span class="text-[11px] text-stone-400">上限 3 支</span>
             </div>
-            <ul class="text-xs text-stone-300 space-y-1.5 font-mono">
-              <li><span class="text-orange-200">raidId / title</span> — 團號與團名</li>
-              <li><span class="text-orange-200">hostUserId / hostIgn</span> — 團長資訊</li>
-              <li><span class="text-orange-200">server / channel</span> — 伺服器與頻道</li>
-              <li><span class="text-orange-200">date / time</span> — 日期與開打時間</li>
-              <li><span class="text-orange-200">minLevel / maxMembers</span> — 門檻與上限</li>
-              <li><span class="text-orange-200">lootRule</span> — 掉落分配規則</li>
-              <li><span class="text-orange-200">helmRule</span> — 炎盔/殘骸規定</li>
-              <li><span class="text-orange-200">skillBooks</span> — 技能書認領規則</li>
-              <li><span class="text-orange-200">requiresPreQuest</span> — 前置與火眼</li>
-              <li><span class="text-orange-200">voiceInfo / potionsNote</span> — 語音與藥水</li>
-              <li><span class="text-orange-200">note / status</span> — 備註與狀態</li>
+            <ul class="text-xs text-stone-300 space-y-1 font-mono">
+              <li><span class="text-sky-200">charId</span> — 角色識別碼</li>
+              <li><span class="text-sky-200">userId</span> — 所屬會員 ID</li>
+              <li><span class="text-sky-200">ign</span> — 角色遊戲 ID</li>
+              <li><span class="text-sky-200">job</span> — 經典職業</li>
+              <li><span class="text-sky-200">level</span> — 等級（1～200）</li>
+              <li><span class="text-sky-200">note</span> — 備註（主號/分身）</li>
+              <li><span class="text-sky-200">createdAt</span> — 建立時間</li>
             </ul>
           </div>
 
-          <!-- Signups Schema -->
           <div class="bg-stone-900/75 border border-stone-800 rounded-xl p-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="font-bold text-red-300 text-sm">3. Signups（報名名單表）</span>
-              <span class="text-[11px] text-stone-400">12 欄位</span>
+              <span class="font-bold text-orange-300 text-sm">3. Raids（遠征團表）</span>
+              <span class="text-[11px] text-stone-400">19 欄</span>
             </div>
-            <ul class="text-xs text-stone-300 space-y-1.5 font-mono">
+            <ul class="text-xs text-stone-300 space-y-1 font-mono">
+              <li><span class="text-orange-200">raidId / title</span> — 團號與團名</li>
+              <li><span class="text-orange-200">hostUserId / hostIgn</span> — 團長</li>
+              <li><span class="text-orange-200">server / channel</span> — 伺/頻</li>
+              <li><span class="text-orange-200">date / time</span> — 開打時間</li>
+              <li><span class="text-orange-200">minLevel / maxMembers</span></li>
+              <li><span class="text-orange-200">lootRule / helmRule</span></li>
+              <li><span class="text-orange-200">skillBooks / requiresPreQuest</span></li>
+              <li><span class="text-orange-200">voiceInfo / potionsNote / status</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-stone-900/75 border border-stone-800 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-red-300 text-sm">4. Signups（報名表）</span>
+              <span class="text-[11px] text-stone-400">12 欄</span>
+            </div>
+            <ul class="text-xs text-stone-300 space-y-1 font-mono">
               <li><span class="text-red-200">signupId</span> — 報名識別碼</li>
-              <li><span class="text-red-200">raidId / userId</span> — 關聯團號/會員</li>
-              <li><span class="text-red-200">ign / job / level</span> — 出團角色資訊</li>
-              <li><span class="text-red-200">role</span> — 職責（輸出/聖火/主教/撿盔）</li>
-              <li><span class="text-red-200">hasEye</span> — 自備火焰之眼（是/否）</li>
-              <li><span class="text-red-200">needHelm</span> — 需求炎盔（是/否）</li>
-              <li><span class="text-red-200">note</span> — 備註（晚到/血量）</li>
-              <li><span class="text-red-200">status</span> — 正取 / 候補 / 已取消</li>
+              <li><span class="text-red-200">raidId / userId</span> — 關聯</li>
+              <li><span class="text-red-200">ign / job / level</span> — 角色</li>
+              <li><span class="text-red-200">role</span> — 職責分類</li>
+              <li><span class="text-red-200">hasEye / needHelm</span></li>
+              <li><span class="text-red-200">note / status</span> — 自動遞補</li>
               <li><span class="text-red-200">createdAt</span> — 報名時間</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <!-- Deployment Steps -->
       <div class="glass-card rounded-2xl p-6 space-y-4">
-        <h3 class="text-lg font-bold text-amber-100 flex items-center gap-2">
-          <i data-lucide="rocket" class="w-5 h-5 text-amber-400"></i>
-          5 步驟部署到 Google 試算表（免租主機）
-        </h3>
-        <ol class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
-          <li class="bg-stone-900/80 border border-stone-800 rounded-xl p-3.5 space-y-1.5">
-            <span class="inline-flex w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 font-bold items-center justify-center">1</span>
-            <div class="font-semibold text-stone-100">建立試算表</div>
-            <p class="text-stone-400 leading-relaxed">到 Google Sheets 新增空白試算表，命名為「炎魔遠征團資料庫」。</p>
-          </li>
-          <li class="bg-stone-900/80 border border-stone-800 rounded-xl p-3.5 space-y-1.5">
-            <span class="inline-flex w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 font-bold items-center justify-center">2</span>
-            <div class="font-semibold text-stone-100">開啟 Apps Script</div>
-            <p class="text-stone-400 leading-relaxed">選單點擊「擴充功能 → Apps Script」，準備貼入前後端程式碼。</p>
-          </li>
-          <li class="bg-stone-900/80 border border-stone-800 rounded-xl p-3.5 space-y-1.5">
-            <span class="inline-flex w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 font-bold items-center justify-center">3</span>
-            <div class="font-semibold text-stone-100">貼上 Code.gs / Index</div>
-            <p class="text-stone-400 leading-relaxed">將下方 Code.gs 貼入後端，新增 HTML 檔名為 <code class="text-amber-300">Index</code> 貼入前端。</p>
-          </li>
-          <li class="bg-stone-900/80 border border-stone-800 rounded-xl p-3.5 space-y-1.5">
-            <span class="inline-flex w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 font-bold items-center justify-center">4</span>
-            <div class="font-semibold text-stone-100">執行 initSheets</div>
-            <p class="text-stone-400 leading-relaxed">在函式選單選 <code class="text-amber-300">initSheets</code> 點執行並授權，自動建好 3 張表。</p>
-          </li>
-          <li class="bg-stone-900/80 border border-stone-800 rounded-xl p-3.5 space-y-1.5">
-            <span class="inline-flex w-6 h-6 rounded-full bg-amber-500/20 text-amber-300 font-bold items-center justify-center">5</span>
-            <div class="font-semibold text-stone-100">部署網頁應用程式</div>
-            <p class="text-stone-400 leading-relaxed">部署為網頁應用程式，權限設「所有人」，分享網址給公會成員！</p>
-          </li>
-        </ol>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-          <span class="text-sm font-semibold text-stone-200">後端程式碼摘要（完整檔案已附在下載包 `Code.gs` 中）</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-semibold text-stone-200">Code.gs 核心摘要（完整後端請使用下載壓縮包中的 `Code.gs`）</span>
           <button id="copyGasBtn" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/35 text-xs font-semibold flex items-center gap-1.5 transition-colors">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            複製 Code.gs 核心程式
+            複製核心摘要
           </button>
         </div>
         <pre id="gasCodePreview" class="bg-[#0b0807] border border-stone-800 rounded-xl p-4 text-xs text-stone-300 overflow-x-auto max-h-72 leading-relaxed font-mono"></pre>
@@ -305,7 +278,7 @@
     </section>
   </main>
 
-  <!-- MODAL: Auth (Login / Register) -->
+  <!-- MODAL: Auth (Login / Simple Register) -->
   <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="glass-card rounded-2xl w-full max-w-md overflow-hidden border border-amber-500/30 max-h-[92vh] overflow-y-auto">
       <div class="px-6 pt-5 pb-3 flex items-center justify-between border-b border-stone-800">
@@ -320,9 +293,15 @@
 
       <!-- Login Form -->
       <form id="loginForm" class="p-6 space-y-4">
-        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 flex items-center justify-between gap-2">
-          <span>預覽測試帳號：<code class="font-bold">demo</code> / <code class="font-bold">123456</code></span>
-          <button type="button" id="fillDemoBtn" class="px-2.5 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 text-amber-100 font-semibold shrink-0">一鍵填入</button>
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span>管理員：<code class="font-bold text-red-300">admin</code> / <code class="font-bold text-red-300">2468</code></span>
+            <button type="button" id="fillAdminBtn" class="px-2.5 py-1 rounded-lg bg-red-500/25 hover:bg-red-500/35 text-red-100 font-semibold shrink-0">填入管理員</button>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-amber-500/15">
+            <span>一般測試：<code class="font-bold">demo</code> / <code class="font-bold">123456</code></span>
+            <button type="button" id="fillDemoBtn" class="px-2.5 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 text-amber-100 font-semibold shrink-0">填入測試帳</button>
+          </div>
         </div>
         <div>
           <label class="block text-xs font-medium text-stone-300 mb-1.5">登入帳號</label>
@@ -336,40 +315,21 @@
         <button type="submit" class="w-full ember-btn text-white font-bold py-2.5 rounded-xl text-sm">登入遠征系統</button>
       </form>
 
-      <!-- Register Form -->
-      <form id="registerForm" class="p-6 space-y-3.5 hidden">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-stone-300 mb-1">帳號（3～24 字）*</label>
-            <input name="username" required minlength="3" maxlength="24" placeholder="例：zakum_hero" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-stone-300 mb-1">密碼（至少 6 碼）*</label>
-            <input name="password" type="password" required minlength="6" placeholder="••••••" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
-          </div>
+      <!-- Register Form: ONLY Username & Password -->
+      <form id="registerForm" class="p-6 space-y-4 hidden">
+        <p class="text-xs text-stone-400 leading-relaxed">
+          快速註冊只需要設定<strong class="text-amber-200">帳號與密碼</strong>（註冊後帳號不可更改），登入後即可前往「個人資料」建立最多 <strong class="text-amber-200">3 支角色</strong>。
+        </p>
+        <div>
+          <label class="block text-xs font-medium text-stone-300 mb-1.5">帳號（3～24 字，註冊後不可更改）*</label>
+          <input name="username" required minlength="3" maxlength="24" placeholder="例：zakum_hero" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-stone-300 mb-1">遊戲角色 ID (IGN)*</label>
-            <input name="ign" required placeholder="例：冰雷小法師" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-stone-300 mb-1">等級 (1～200)*</label>
-            <input name="level" type="number" required min="1" max="200" value="120" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-stone-300 mb-1">經典職業*</label>
-            <select name="job" class="job-select w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-stone-300 mb-1">Discord ID（選填）</label>
-            <input name="discordId" placeholder="例：hero#1234" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
-          </div>
+        <div>
+          <label class="block text-xs font-medium text-stone-300 mb-1.5">密碼（至少 4 碼）*</label>
+          <input name="password" type="password" required minlength="4" placeholder="請設定密碼" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
         </div>
         <p id="registerError" class="text-xs text-red-400 hidden"></p>
-        <button type="submit" class="w-full ember-btn text-white font-bold py-2.5 rounded-xl text-sm">建立帳號並登入</button>
+        <button type="submit" class="w-full ember-btn text-white font-bold py-2.5 rounded-xl text-sm">立即註冊並登入</button>
       </form>
     </div>
   </div>
@@ -391,9 +351,15 @@
       </div>
 
       <form id="createRaidForm" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-stone-200 mb-1">遠征團名稱 *</label>
-          <input name="title" required placeholder="例：週六晚間炎魔雙場速刷（缺聖火＆主教）" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-200 mb-1">遠征團名稱 *</label>
+            <input name="title" required placeholder="例：週六晚間炎魔雙場速刷（缺聖火＆主教）" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-200 mb-1">帶團角色 ID</label>
+            <select id="createRaidHostChar" name="hostIgn" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2.5 text-sm outline-none"></select>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -444,11 +410,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-stone-300 mb-1">炎魔頭盔規定</label>
-            <input name="helmRule" placeholder="例：無炎優先，免費撿盔 2 名，其餘骰點" value="無炎優先／每場提供 2 位免費撿盔名額" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
+            <input name="helmRule" value="無炎優先／每場提供 2 位免費撿盔名額" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
           </div>
           <div>
             <label class="block text-xs font-medium text-stone-300 mb-1">技能書規定</label>
-            <input name="skillBooks" placeholder="例：三飛閃/暴風神射/天怒 依職業競標平分" value="依職業認領，熱門書（三飛/暴風/天怒）競標平分" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
+            <input name="skillBooks" value="依職業認領，熱門書（三飛/暴風/天怒）競標平分" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
           </div>
         </div>
 
@@ -493,9 +459,8 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    // =========================================================================
-    // Constants & Classic MapleStory Jobs
-    // =========================================================================
+    const MAX_CHARS = 3;
+
     const JOBS = [
       '黑騎士（火）', '英雄', '聖騎士',
       '主教（補）', '大魔導士（冰雷）', '大魔導士（火毒）',
@@ -524,85 +489,74 @@
     };
 
     const GAS_CODE_SNIPPET = `/**
- * 楓之谷經典版 - 炎魔遠征團報名系統 (Google Apps Script 後端)
- * 執行 initSheets() 可自動建立 Users / Raids / Signups 三張工作表
+ * 楓之谷經典版 - 炎魔遠征團報名系統 (GAS 後端 v2)
+ * 執行 initSheets() 會自動建立 Users / Characters / Raids / Signups
+ * 並自動建立管理員帳號 admin / 密碼 2468
  */
-const SHEETS = { USERS: 'Users', RAIDS: 'Raids', SIGNUPS: 'Signups' };
-const HEADERS = {
-  Users: ['userId','username','passwordHash','salt','ign','job','level','discordId','createdAt'],
-  Raids: ['raidId','title','hostUserId','hostIgn','server','channel','date','time',
-          'minLevel','maxMembers','lootRule','helmRule','skillBooks','requiresPreQuest',
-          'voiceInfo','potionsNote','note','status','createdAt'],
-  Signups: ['signupId','raidId','userId','ign','job','level','role','hasEye',
-            'needHelm','note','status','createdAt']
+const SHEETS = {
+  USERS: 'Users',
+  CHARACTERS: 'Characters',
+  RAIDS: 'Raids',
+  SIGNUPS: 'Signups'
 };
+const MAX_CHARACTERS_PER_USER = 3;
 
-function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('楓之谷經典版｜炎魔遠征團報名系統')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
-}
-
-function initSheets() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  Object.keys(HEADERS).forEach(function (name) {
-    let sh = ss.getSheetByName(name) || ss.insertSheet(name);
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(HEADERS[name]);
-      sh.getRange(1, 1, 1, HEADERS[name].length)
-        .setFontWeight('bold').setBackground('#1f2937').setFontColor('#f9fafb');
-      sh.setFrozenRows(1);
-    }
-  });
-}
-
-function hashPassword_(password, salt) {
-  const raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + ':' + password);
-  return raw.map(b => ('0' + (b < 0 ? b + 256 : b).toString(16)).slice(-2)).join('');
-}
-
-// 完整 registerUser / loginUser / createRaid / signupRaid / cancelSignup
-// 請使用隨附下載包中的 Code.gs 取得完整實作（含 LockService 與候補自動遞補）。`;
+// 註冊僅需 username 與 password（最低 4 碼）
+// 個人資料頁面支援 changePassword(token, form)（帳號不可更改）
+// 每個帳號可透過 saveCharacter(token, form) 新增/編輯最多 3 支角色
+// 管理員帳號 admin / 2468 具備所有遠征團狀態與名單管理權限`;
 
     // =========================================================================
-    // Backend Adapter: Auto-detects Google Apps Script vs Local Demo DB
+    // Backend Adapter: Google Apps Script vs Local Demo DB (v2)
     // =========================================================================
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
-    const STORAGE_KEY = 'zakum_expedition_demo_v1';
+    const STORAGE_KEY = 'zakum_expedition_demo_v2';
 
-    function safeGetStorage(key) {
-      try { return localStorage.getItem(key); } catch (e) { return null; }
+    function safeGetStorage(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function safeSetStorage(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+    function simpleHash(pw, salt) {
+      const s = salt + ':' + pw;
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0');
     }
-    function safeSetStorage(key, val) {
-      try { localStorage.setItem(key, val); } catch (e) {}
+
+    function nowStr() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
     }
 
     function seedDemoDB() {
-      const tomorrow = new Date(Date.now() + 86400000);
-      const dayAfter = new Date(Date.now() + 2 * 86400000);
-      const fmtDate = (d) => d.toISOString().slice(0, 10);
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const dayAfter = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
       return {
         users: [
           {
-            userId: 'U-demo001',
-            username: 'demo',
-            passwordHash: simpleHash('123456', 'salt1'),
-            salt: 'salt1',
-            ign: '火焰龍騎士',
-            job: '黑騎士（火）',
-            level: 138,
-            discordId: 'dragon#7788'
+            userId: 'U-admin01',
+            username: 'admin',
+            passwordHash: simpleHash('2468', 'saltAdmin'),
+            salt: 'saltAdmin',
+            role: 'admin',
+            discordId: 'admin#0001'
           },
           {
-            userId: 'U-demo002',
-            username: 'bishop',
-            passwordHash: simpleHash('123456', 'salt2'),
-            salt: 'salt2',
-            ign: '補補小天使',
-            job: '主教（補）',
-            level: 132,
-            discordId: 'angel#1122'
+            userId: 'U-demo001',
+            username: 'demo',
+            passwordHash: simpleHash('123456', 'saltDemo'),
+            salt: 'saltDemo',
+            role: 'user',
+            discordId: 'dragon#7788'
           }
+        ],
+        characters: [
+          { charId: 'C-admin01', userId: 'U-admin01', ign: '系統管理員', job: '黑騎士（火）', level: 150, note: '總團長管理號' },
+          { charId: 'C-demo01', userId: 'U-demo001', ign: '火焰龍騎士', job: '黑騎士（火）', level: 138, note: '主號・聖火' },
+          { charId: 'C-demo02', userId: 'U-demo001', ign: '補補小天使', job: '主教（補）', level: 132, note: '分身・補師' }
         ],
         raids: [
           {
@@ -612,7 +566,7 @@ function hashPassword_(password, salt) {
             hostIgn: '火焰龍騎士',
             server: 'Artale',
             channel: '23頻',
-            date: fmtDate(tomorrow),
+            date: tomorrow,
             time: '21:00',
             minLevel: 120,
             maxMembers: 12,
@@ -629,11 +583,11 @@ function hashPassword_(password, salt) {
           {
             raidId: 'R-002',
             title: '新手友善教學炎團（歡迎無炎來撿盔）',
-            hostUserId: 'U-demo002',
-            hostIgn: '補補小天使',
+            hostUserId: 'U-admin01',
+            hostIgn: '系統管理員',
             server: '經典服',
             channel: '11頻',
-            date: fmtDate(dayAfter),
+            date: dayAfter,
             time: '20:30',
             minLevel: 105,
             maxMembers: 18,
@@ -650,60 +604,49 @@ function hashPassword_(password, salt) {
         ],
         signups: [
           { signupId: 'S-1', raidId: 'R-001', userId: 'U-demo001', ign: '火焰龍騎士', job: '黑騎士（火）', level: 138, role: '聖火(火)', hasEye: '是', needHelm: '否', note: '準時開場', status: '正取', createdAt: '2026-12-18 20:01:00' },
-          { signupId: 'S-2', raidId: 'R-001', userId: 'U-demo002', ign: '補補小天使', job: '主教（補）', level: 132, role: '主教(補)', hasEye: '是', needHelm: '否', note: '可開祈禱', status: '正取', createdAt: '2026-12-18 20:05:00' },
-          { signupId: 'S-3', raidId: 'R-001', userId: 'U-guest1', ign: '夜使爆擊王', job: '夜使者', level: 141, role: '主力輸出', hasEye: '否', needHelm: '否', note: '帶三飛閃', status: '正取', createdAt: '2026-12-18 20:10:00' },
-          { signupId: 'S-4', raidId: 'R-001', userId: 'U-guest2', ign: '暴風箭雨', job: '箭神', level: 134, role: '主力輸出', hasEye: '是', needHelm: '否', note: '可開會心之眼', status: '正取', createdAt: '2026-12-18 20:14:00' },
-          { signupId: 'S-5', raidId: 'R-001', userId: 'U-guest3', ign: '小刀慢慢丟', job: '暗影神偷', level: 118, role: '撿炎盔', hasEye: '否', needHelm: '是', note: '第一次撿盔', status: '正取', createdAt: '2026-12-18 20:30:00' },
-          { signupId: 'S-6', raidId: 'R-002', userId: 'U-demo002', ign: '補補小天使', job: '主教（補）', level: 132, role: '主教(補)', hasEye: '是', needHelm: '否', note: '教學指揮', status: '正取', createdAt: '2026-12-18 22:20:00' },
-          { signupId: 'S-7', raidId: 'R-002', userId: 'U-guest4', ign: '冰雷控場師', job: '大魔導士（冰雷）', level: 126, role: '控場', hasEye: '否', needHelm: '是', note: '可清小怪', status: '正取', createdAt: '2026-12-18 22:45:00' }
+          { signupId: 'S-2', raidId: 'R-001', userId: 'U-guest1', ign: '夜使爆擊王', job: '夜使者', level: 141, role: '主力輸出', hasEye: '否', needHelm: '否', note: '帶三飛閃', status: '正取', createdAt: '2026-12-18 20:10:00' },
+          { signupId: 'S-3', raidId: 'R-001', userId: 'U-guest2', ign: '暴風箭雨', job: '箭神', level: 134, role: '主力輸出', hasEye: '是', needHelm: '否', note: '可開會心之眼', status: '正取', createdAt: '2026-12-18 20:14:00' },
+          { signupId: 'S-4', raidId: 'R-001', userId: 'U-guest3', ign: '小刀慢慢丟', job: '暗影神偷', level: 118, role: '撿炎盔', hasEye: '否', needHelm: '是', note: '第一次撿盔', status: '正取', createdAt: '2026-12-18 20:30:00' },
+          { signupId: 'S-5', raidId: 'R-002', userId: 'U-admin01', ign: '系統管理員', job: '黑騎士（火）', level: 150, role: '聖火(火)', hasEye: '是', needHelm: '否', note: '教學指揮', status: '正取', createdAt: '2026-12-18 22:20:00' },
+          { signupId: 'S-6', raidId: 'R-002', userId: 'U-guest4', ign: '冰雷控場師', job: '大魔導士（冰雷）', level: 126, role: '控場', hasEye: '否', needHelm: '是', note: '可清小怪', status: '正取', createdAt: '2026-12-18 22:45:00' }
         ]
       };
-    }
-
-    function simpleHash(pw, salt) {
-      const s = salt + ':' + pw;
-      let h = 2166136261;
-      for (let i = 0; i < s.length; i++) {
-        h ^= s.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16).padStart(8, '0');
     }
 
     function loadDemoDB() {
       const raw = safeGetStorage(STORAGE_KEY);
       if (raw) {
-        try { return JSON.parse(raw); } catch (e) {}
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users) && Array.isArray(parsed.characters)) return parsed;
+        } catch (e) {}
       }
       const seeded = seedDemoDB();
       safeSetStorage(STORAGE_KEY, JSON.stringify(seeded));
       return seeded;
     }
+    function saveDemoDB(db) { safeSetStorage(STORAGE_KEY, JSON.stringify(db)); }
 
-    function saveDemoDB(db) {
-      safeSetStorage(STORAGE_KEY, JSON.stringify(db));
-    }
-
-    function nowStr() {
-      const d = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    function pubUser(u) {
+      return { userId: u.userId, username: u.username, role: u.role || 'user', discordId: u.discordId || '' };
     }
 
     const api = {
       call(fnName, ...args) {
         if (IS_GAS) {
           return new Promise((resolve, reject) => {
-            google.script.run
-              .withSuccessHandler(resolve)
-              .withFailureHandler((err) => reject(err))
-              [fnName](...args);
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName](...args);
           });
         }
         return Promise.resolve(this.localExec(fnName, args));
       },
       localExec(fnName, args) {
         const db = loadDemoDB();
+        const findByToken = (tok) => {
+          if (!tok || !tok.startsWith('tok-')) return null;
+          return db.users.find(u => u.userId === tok.slice(4)) || null;
+        };
+
         if (fnName === 'getDashboardData') {
           const raids = [...db.raids].sort((a, b) => (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time));
           return { ok: true, raids, signups: db.signups };
@@ -711,8 +654,9 @@ function hashPassword_(password, salt) {
         if (fnName === 'registerUser') {
           const f = args[0];
           const username = String(f.username || '').trim();
-          if (username.length < 3) return { ok: false, error: '帳號長度至少 3 字元' };
-          if (String(f.password || '').length < 6) return { ok: false, error: '密碼至少 6 碼' };
+          const password = String(f.password || '');
+          if (username.length < 3 || username.length > 24) return { ok: false, error: '帳號長度需為 3～24 字元' };
+          if (password.length < 4) return { ok: false, error: '密碼長度至少需要 4 碼' };
           if (db.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
             return { ok: false, error: '此帳號已被註冊，請換一個帳號' };
           }
@@ -720,17 +664,14 @@ function hashPassword_(password, salt) {
           const user = {
             userId: 'U-' + Math.random().toString(36).slice(2, 9),
             username,
-            passwordHash: simpleHash(f.password, salt),
+            passwordHash: simpleHash(password, salt),
             salt,
-            ign: String(f.ign).trim(),
-            job: f.job,
-            level: Number(f.level) || 120,
-            discordId: String(f.discordId || '').trim()
+            role: 'user',
+            discordId: ''
           };
           db.users.push(user);
           saveDemoDB(db);
-          const pubUser = { userId: user.userId, username: user.username, ign: user.ign, job: user.job, level: user.level, discordId: user.discordId };
-          return { ok: true, token: 'tok-' + user.userId, user: pubUser };
+          return { ok: true, token: 'tok-' + user.userId, user: pubUser(user), characters: [] };
         }
         if (fnName === 'loginUser') {
           const f = args[0];
@@ -738,31 +679,89 @@ function hashPassword_(password, salt) {
           if (!found || simpleHash(f.password, found.salt) !== found.passwordHash) {
             return { ok: false, error: '帳號或密碼錯誤' };
           }
-          const pubUser = { userId: found.userId, username: found.username, ign: found.ign, job: found.job, level: found.level, discordId: found.discordId };
-          return { ok: true, token: 'tok-' + found.userId, user: pubUser };
+          const characters = db.characters.filter(c => c.userId === found.userId);
+          return { ok: true, token: 'tok-' + found.userId, user: pubUser(found), characters };
         }
         if (fnName === 'checkSession') {
-          const tok = args[0];
-          if (!tok || !tok.startsWith('tok-')) return { ok: false };
-          const uid = tok.slice(4);
-          const found = db.users.find(u => u.userId === uid);
+          const found = findByToken(args[0]);
           if (!found) return { ok: false };
-          return { ok: true, user: { userId: found.userId, username: found.username, ign: found.ign, job: found.job, level: found.level, discordId: found.discordId } };
+          const characters = db.characters.filter(c => c.userId === found.userId);
+          return { ok: true, user: pubUser(found), characters };
         }
-        if (fnName === 'logoutUser') {
-          return { ok: true };
+        if (fnName === 'logoutUser') return { ok: true };
+        if (fnName === 'changePassword') {
+          const [token, f] = args;
+          const found = findByToken(token);
+          if (!found) return { ok: false, error: '請先登入後再操作' };
+          if (simpleHash(f.currentPassword, found.salt) !== found.passwordHash) {
+            return { ok: false, error: '目前密碼輸入錯誤' };
+          }
+          if (String(f.newPassword || '').length < 4) {
+            return { ok: false, error: '新密碼至少需要 4 碼' };
+          }
+          found.salt = 's' + Math.random().toString(36).slice(2, 10);
+          found.passwordHash = simpleHash(f.newPassword, found.salt);
+          saveDemoDB(db);
+          return { ok: true, message: '密碼已成功更新！' };
+        }
+        if (fnName === 'updateProfile') {
+          const [token, f] = args;
+          const found = findByToken(token);
+          if (!found) return { ok: false, error: '請先登入後再操作' };
+          found.discordId = String(f.discordId || '').trim();
+          saveDemoDB(db);
+          return { ok: true, user: pubUser(found) };
+        }
+        if (fnName === 'saveCharacter') {
+          const [token, f] = args;
+          const user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入後再操作' };
+          const ign = String(f.ign || '').trim();
+          const level = Number(f.level) || 0;
+          if (!ign) return { ok: false, error: '請填寫角色 ID' };
+          if (level < 1 || level > 200) return { ok: false, error: '等級需介於 1～200 之間' };
+          const myChars = db.characters.filter(c => c.userId === user.userId);
+          if (f.charId) {
+            const target = myChars.find(c => c.charId === f.charId);
+            if (!target) return { ok: false, error: '找不到此角色' };
+            target.ign = ign;
+            target.job = f.job;
+            target.level = level;
+            target.note = String(f.note || '').trim();
+          } else {
+            if (myChars.length >= MAX_CHARS) {
+              return { ok: false, error: `每個帳號最多只能建立 ${MAX_CHARS} 支角色` };
+            }
+            db.characters.push({
+              charId: 'C-' + Math.random().toString(36).slice(2, 9),
+              userId: user.userId,
+              ign,
+              job: f.job,
+              level,
+              note: String(f.note || '').trim()
+            });
+          }
+          saveDemoDB(db);
+          return { ok: true, characters: db.characters.filter(c => c.userId === user.userId) };
+        }
+        if (fnName === 'deleteCharacter') {
+          const [token, charId] = args;
+          const user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入後再操作' };
+          db.characters = db.characters.filter(c => !(c.charId === charId && c.userId === user.userId));
+          saveDemoDB(db);
+          return { ok: true, characters: db.characters.filter(c => c.userId === user.userId) };
         }
         if (fnName === 'createRaid') {
           const [token, f] = args;
-          const uid = token ? token.slice(4) : '';
-          const user = db.users.find(u => u.userId === uid);
+          const user = findByToken(token);
           if (!user) return { ok: false, error: '請先登入後再操作' };
           const raidId = 'R-' + Math.random().toString(36).slice(2, 8).toUpperCase();
           db.raids.push({
             raidId,
             title: String(f.title).trim(),
             hostUserId: user.userId,
-            hostIgn: user.ign,
+            hostIgn: String(f.hostIgn || user.username).trim(),
             server: f.server || '經典服',
             channel: String(f.channel || '待通知').trim(),
             date: f.date,
@@ -784,17 +783,20 @@ function hashPassword_(password, salt) {
         }
         if (fnName === 'updateRaidStatus') {
           const [token, raidId, status] = args;
-          const uid = token ? token.slice(4) : '';
+          const user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入' };
           const target = db.raids.find(r => r.raidId === raidId);
-          if (!target || target.hostUserId !== uid) return { ok: false, error: '僅團長可修改狀態' };
+          if (!target) return { ok: false, error: '找不到此遠征團' };
+          if (target.hostUserId !== user.userId && user.role !== 'admin') {
+            return { ok: false, error: '僅團長或管理員可修改狀態' };
+          }
           target.status = status;
           saveDemoDB(db);
           return { ok: true, data: this.localExec('getDashboardData', []) };
         }
         if (fnName === 'signupRaid') {
           const [token, f] = args;
-          const uid = token ? token.slice(4) : '';
-          const user = db.users.find(u => u.userId === uid);
+          const user = findByToken(token);
           if (!user) return { ok: false, error: '請先登入後再報名' };
           const raid = db.raids.find(r => r.raidId === f.raidId);
           if (!raid) return { ok: false, error: '找不到此遠征團' };
@@ -806,9 +808,9 @@ function hashPassword_(password, salt) {
             signupId: 'S-' + Math.random().toString(36).slice(2, 8),
             raidId: f.raidId,
             userId: user.userId,
-            ign: String(f.ign || user.ign).trim(),
-            job: f.job || user.job,
-            level: Number(f.level) || user.level,
+            ign: String(f.ign || user.username).trim(),
+            job: f.job || JOBS[0],
+            level: Number(f.level) || 120,
             role: f.role || '主力輸出',
             hasEye: f.hasEye || '否',
             needHelm: f.needHelm || '否',
@@ -816,29 +818,27 @@ function hashPassword_(password, salt) {
             status,
             createdAt: nowStr()
           });
-          if (status === '正取' && mainCount + 1 >= Number(raid.maxMembers)) {
-            raid.status = '已額滿';
-          }
+          if (status === '正取' && mainCount + 1 >= Number(raid.maxMembers)) raid.status = '已額滿';
           saveDemoDB(db);
           return { ok: true, status, data: this.localExec('getDashboardData', []) };
         }
         if (fnName === 'cancelSignup') {
           const [token, signupId] = args;
-          const uid = token ? token.slice(4) : '';
+          const user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入' };
           const target = db.signups.find(s => s.signupId === signupId);
           if (!target) return { ok: false, error: '找不到報名紀錄' };
           const raid = db.raids.find(r => r.raidId === target.raidId);
-          const isHost = raid && raid.hostUserId === uid;
-          if (target.userId !== uid && !isHost) return { ok: false, error: '無權限取消此報名' };
+          const isHost = raid && raid.hostUserId === user.userId;
+          if (target.userId !== user.userId && !isHost && user.role !== 'admin') {
+            return { ok: false, error: '無權限取消此報名' };
+          }
           const wasMain = target.status === '正取';
           target.status = '已取消';
           if (wasMain) {
             const nextWait = db.signups.find(s => s.raidId === target.raidId && s.status === '候補');
-            if (nextWait) {
-              nextWait.status = '正取';
-            } else if (raid && raid.status === '已額滿') {
-              raid.status = '招募中';
-            }
+            if (nextWait) nextWait.status = '正取';
+            else if (raid && raid.status === '已額滿') raid.status = '招募中';
           }
           saveDemoDB(db);
           return { ok: true, data: this.localExec('getDashboardData', []) };
@@ -848,21 +848,24 @@ function hashPassword_(password, salt) {
     };
 
     // =========================================================================
-    // Application State
+    // App State
     // =========================================================================
     const state = {
       tab: 'lobby',
-      token: safeGetStorage('zakum_token') || '',
+      token: safeGetStorage('zakum_token_v2') || '',
       user: null,
+      characters: [],
       raids: [],
       signups: [],
       activeRaidId: null,
+      editingCharId: null,
       search: '',
       serverFilter: '',
       statusFilter: ''
     };
 
-    // Helpers
+    const isAdmin = () => Boolean(state.user && state.user.role === 'admin');
+
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, (m) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -876,8 +879,8 @@ function hashPassword_(password, salt) {
         error: 'bg-red-950/95 border-red-500/45 text-red-100',
         info: 'bg-stone-900/95 border-amber-500/45 text-amber-100'
       };
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-sm font-medium flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
-      el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
       document.getElementById('toastContainer').appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
@@ -889,62 +892,49 @@ function hashPassword_(password, salt) {
     function copyText(text, successMsg = '已複製到剪貼簿') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
+      } else { fallbackCopy(text, successMsg); }
     }
-
     function fallbackCopy(text, successMsg) {
       const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg, 'success');
-      } catch (e) {
-        showToast('複製失敗，請手動選取複製', 'error');
-      }
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(successMsg, 'success'); }
+      catch (e) { showToast('複製失敗，請手動選取', 'error'); }
       ta.remove();
     }
 
     function openModal(id) {
       const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
+      el.classList.remove('hidden'); el.classList.add('flex');
       lucide.createIcons();
     }
-
     function closeModal(id) {
       const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
+      el.classList.add('hidden'); el.classList.remove('flex');
     }
 
-    // Populate job selects
-    function populateJobSelects() {
-      document.querySelectorAll('.job-select').forEach(sel => {
-        sel.innerHTML = JOBS.map(j => `<option value="${escapeHtml(j)}">${escapeHtml(j)}</option>`).join('');
-      });
+    function getRaidSignups(raidId) {
+      return state.signups.filter(s => s.raidId === raidId && s.status !== '已取消');
     }
 
     // =========================================================================
-    // Rendering Functions
+    // Renderers
     // =========================================================================
     function renderAuthArea() {
       const area = document.getElementById('authArea');
       if (state.user) {
+        const displayName = state.characters.length ? state.characters[0].ign : state.user.username;
         area.innerHTML = `
-          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-900 border border-stone-700/80 text-xs">
+          <button id="headerProfileBtn" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700/80 text-xs transition-colors">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span class="font-bold text-amber-200">${escapeHtml(state.user.ign)}</span>
-            <span class="text-stone-400">Lv.${state.user.level} ${escapeHtml(state.user.job.split('（')[0])}</span>
-          </div>
+            <span class="font-bold text-amber-200">${escapeHtml(displayName)}</span>
+            ${isAdmin() ? '<span class="px-1.5 py-0.5 rounded bg-red-500/25 text-red-300 border border-red-500/35 text-[10px] font-bold">ADMIN</span>' : `<span class="text-stone-400">(${state.characters.length}/${MAX_CHARS} 角色)</span>`}
+          </button>
           <button id="logoutBtn" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium border border-stone-700 transition-colors">登出</button>
         `;
         document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        const profBtn = document.getElementById('headerProfileBtn');
+        if (profBtn) profBtn.addEventListener('click', () => switchTab('profile'));
       } else {
         area.innerHTML = `
           <button id="openLoginBtn" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 text-xs sm:text-sm font-medium border border-stone-700 transition-colors">登入</button>
@@ -957,21 +947,18 @@ function hashPassword_(password, salt) {
 
     function switchTab(tab) {
       state.tab = tab;
-      ['lobby', 'mine', 'gas'].forEach(t => {
+      ['lobby', 'mine', 'profile', 'gas'].forEach(t => {
         document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.tab-btn, .tab-btn-mobile').forEach(btn => {
         const active = btn.dataset.tab === tab;
         btn.className = btn.classList.contains('tab-btn')
-          ? `tab-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${active ? 'bg-amber-500/20 text-amber-200 border border-amber-500/30' : 'text-stone-400 hover:text-stone-200'}`
-          : `tab-btn-mobile flex-1 py-1.5 px-2 rounded-lg text-xs font-medium flex items-center justify-center gap-1 ${active ? 'bg-amber-500/20 text-amber-200 border border-amber-500/30' : 'text-stone-400'}`;
+          ? `tab-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${active ? 'bg-amber-500/20 text-amber-200 border border-amber-500/30' : 'text-stone-400 hover:text-stone-200'}`
+          : `tab-btn-mobile flex-1 py-1.5 px-1.5 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1 ${active ? 'bg-amber-500/20 text-amber-200 border border-amber-500/30' : 'text-stone-400'}`;
       });
       if (tab === 'mine') renderMine();
+      if (tab === 'profile') renderProfile();
       lucide.createIcons();
-    }
-
-    function getRaidSignups(raidId) {
-      return state.signups.filter(s => s.raidId === raidId && s.status !== '已取消');
     }
 
     function renderKPIs() {
@@ -1009,19 +996,11 @@ function hashPassword_(password, salt) {
         }
         return true;
       });
-
       const container = document.getElementById('raidList');
       if (!filtered.length) {
-        container.innerHTML = `
-          <div class="col-span-full glass-card rounded-2xl p-10 text-center space-y-2">
-            <i data-lucide="search-x" class="w-8 h-8 text-stone-500 mx-auto"></i>
-            <p class="text-stone-300 font-semibold">找不到符合條件的炎魔遠征團</p>
-            <p class="text-xs text-stone-500">試著清除篩選條件，或點擊上方「開立遠征團」發起新團！</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center space-y-2"><i data-lucide="search-x" class="w-8 h-8 text-stone-500 mx-auto"></i><p class="text-stone-300 font-semibold">找不到符合條件的炎魔遠征團</p><p class="text-xs text-stone-500">試著清除篩選條件，或點擊上方「開立遠征團」發起新團！</p></div>`;
         return;
       }
-
       container.innerHTML = filtered.map(r => {
         const list = getRaidSignups(r.raidId);
         const main = list.filter(s => s.status === '正取');
@@ -1031,7 +1010,6 @@ function hashPassword_(password, salt) {
         const hasBishop = main.filter(s => s.role === '主教(補)').length;
         const dps = main.filter(s => s.role === '主力輸出').length;
         const myJoined = state.user && list.some(s => s.userId === state.user.userId);
-
         return `
           <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5">
             <div class="space-y-3">
@@ -1043,7 +1021,6 @@ function hashPassword_(password, salt) {
                 </div>
                 <span class="text-[11px] text-stone-500 font-mono shrink-0">${escapeHtml(r.raidId)}</span>
               </div>
-
               <div>
                 <h3 class="text-base sm:text-lg font-bold text-amber-50 leading-snug line-clamp-2">${escapeHtml(r.title)}</h3>
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-400 mt-1.5">
@@ -1051,7 +1028,6 @@ function hashPassword_(password, salt) {
                   <span class="inline-flex items-center gap-1"><i data-lucide="shield" class="w-3.5 h-3.5"></i>團長：${escapeHtml(r.hostIgn)}</span>
                 </div>
               </div>
-
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs">
                   <span class="text-stone-400">出團人數進度</span>
@@ -1061,87 +1037,63 @@ function hashPassword_(password, salt) {
                   <div class="h-full rounded-full transition-all duration-500 ${pct >= 100 ? 'bg-amber-500' : 'bg-gradient-to-r from-amber-400 via-orange-500 to-red-500'}" style="width:${pct}%"></div>
                 </div>
               </div>
-
               <div class="flex flex-wrap gap-1.5 text-[11px]">
                 <span class="px-2 py-0.5 rounded-md bg-red-500/15 text-red-300 border border-red-500/20">聖火 ${hasFire}</span>
                 <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">主教 ${hasBishop}</span>
                 <span class="px-2 py-0.5 rounded-md bg-orange-500/15 text-orange-300 border border-orange-500/20">輸出 ${dps}</span>
                 <span class="px-2 py-0.5 rounded-md bg-stone-800 text-stone-300 border border-stone-700">Lv.${r.minLevel}+</span>
               </div>
-
-              <p class="text-xs text-stone-400 leading-relaxed line-clamp-2">
-                <span class="text-stone-300 font-medium">炎盔規定：</span>${escapeHtml(r.helmRule || '依現場分配')}
-              </p>
+              <p class="text-xs text-stone-400 leading-relaxed line-clamp-2"><span class="text-stone-300 font-medium">炎盔規定：</span>${escapeHtml(r.helmRule || '依現場分配')}</p>
             </div>
-
             <button data-open-raid="${escapeHtml(r.raidId)}" class="w-full py-2.5 rounded-xl bg-stone-800/90 hover:bg-amber-500/20 hover:text-amber-200 border border-stone-700 hover:border-amber-500/40 text-stone-100 text-sm font-semibold transition-colors flex items-center justify-center gap-1.5">
-              <i data-lucide="list-checks" class="w-4 h-4"></i>
-              查看詳情與報名
+              <i data-lucide="list-checks" class="w-4 h-4"></i>查看詳情與報名
             </button>
           </article>
         `;
       }).join('');
-
-      container.querySelectorAll('[data-open-raid]').forEach(btn => {
-        btn.addEventListener('click', () => openRaidDetail(btn.dataset.openRaid));
-      });
+      container.querySelectorAll('[data-open-raid]').forEach(btn => btn.addEventListener('click', () => openRaidDetail(btn.dataset.openRaid)));
     }
 
     function renderMine() {
       const box = document.getElementById('mineContent');
       if (!state.user) {
-        box.innerHTML = `
-          <div class="glass-card rounded-2xl p-10 text-center space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto">
-              <i data-lucide="lock" class="w-7 h-7 text-amber-400"></i>
-            </div>
-            <div>
-              <h2 class="text-lg font-bold text-white">請先登入帳號</h2>
-              <p class="text-sm text-stone-400 mt-1">登入後即可檢視你報名的遠征團與你開立的團務清單。</p>
-            </div>
-            <button id="mineLoginBtn" class="ember-btn px-5 py-2.5 rounded-xl text-white font-bold text-sm">立即登入 / 註冊</button>
-          </div>
-        `;
+        box.innerHTML = `<div class="glass-card rounded-2xl p-10 text-center space-y-4"><div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto"><i data-lucide="lock" class="w-7 h-7 text-amber-400"></i></div><div><h2 class="text-lg font-bold text-white">請先登入帳號</h2><p class="text-sm text-stone-400 mt-1">登入後即可檢視你報名的遠征團與管理的團務清單。</p></div><button id="mineLoginBtn" class="ember-btn px-5 py-2.5 rounded-xl text-white font-bold text-sm">立即登入 / 註冊</button></div>`;
         document.getElementById('mineLoginBtn').addEventListener('click', () => { switchAuthTab('login'); openModal('authModal'); });
         return;
       }
 
-      const hosted = state.raids.filter(r => r.hostUserId === state.user.userId);
+      const managedRaids = isAdmin() ? state.raids : state.raids.filter(r => r.hostUserId === state.user.userId);
       const mySignups = state.signups.filter(s => s.userId === state.user.userId && s.status !== '已取消');
 
       box.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Hosted Raids -->
           <div class="glass-card rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <h2 class="text-lg font-bold text-amber-100 flex items-center gap-2">
                 <i data-lucide="shield" class="w-5 h-5 text-orange-400"></i>
-                我開立的遠征團（${hosted.length}）
+                ${isAdmin() ? `全站遠征團管理（${managedRaids.length}）` : `我開立的遠征團（${managedRaids.length}）`}
               </h2>
-              <button id="mineCreateBtn" class="ember-btn px-3 py-1.5 rounded-lg text-white text-xs font-bold">+ 新開一團</button>
+              <button id="mineCreateBtn" class="ember-btn px-3 py-1.5 rounded-lg text-white text-xs font-bold shrink-0">+ 新開一團</button>
             </div>
-            ${hosted.length ? hosted.map(r => {
+            ${managedRaids.length ? managedRaids.map(r => {
               const count = getRaidSignups(r.raidId).filter(s => s.status === '正取').length;
               return `
                 <div class="bg-stone-900/80 border border-stone-800 rounded-xl p-4 space-y-2.5">
                   <div class="flex items-start justify-between gap-2">
                     <div>
                       <div class="font-bold text-stone-100 text-sm">${escapeHtml(r.title)}</div>
-                      <div class="text-xs text-stone-400 mt-0.5">${escapeHtml(r.date)} ${escapeHtml(r.time)} · ${escapeHtml(r.server)} · 正取 ${count}/${r.maxMembers}</div>
+                      <div class="text-xs text-stone-400 mt-0.5">${escapeHtml(r.date)} ${escapeHtml(r.time)} · 團長：${escapeHtml(r.hostIgn)} · 正取 ${count}/${r.maxMembers}</div>
                     </div>
-                    <select data-host-status="${escapeHtml(r.raidId)}" class="bg-stone-950 border border-stone-700 rounded-lg px-2 py-1 text-xs text-amber-200 outline-none">
+                    <select data-host-status="${escapeHtml(r.raidId)}" class="bg-stone-950 border border-stone-700 rounded-lg px-2 py-1 text-xs text-amber-200 outline-none shrink-0">
                       ${['招募中', '已額滿', '已開打', '已結束', '已取消'].map(st => `<option value="${st}" ${r.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                     </select>
                   </div>
-                  <div class="flex items-center gap-2">
-                    <button data-open-raid="${escapeHtml(r.raidId)}" class="text-xs text-amber-300 hover:underline font-medium">管理名單 / 匯出 DC 公告 →</button>
-                  </div>
+                  <button data-open-raid="${escapeHtml(r.raidId)}" class="text-xs text-amber-300 hover:underline font-medium">管理名單 / 匯出 DC 公告 →</button>
                 </div>
               `;
-            }).join('') : '<p class="text-sm text-stone-500 py-6 text-center">你尚未開立任何遠征團</p>'}
+            }).join('') : '<p class="text-sm text-stone-500 py-6 text-center">尚未開立任何遠征團</p>'}
           </div>
 
-          <!-- My Signups -->
           <div class="glass-card rounded-2xl p-5 space-y-4">
             <h2 class="text-lg font-bold text-amber-100 flex items-center gap-2">
               <i data-lucide="ticket" class="w-5 h-5 text-emerald-400"></i>
@@ -1157,7 +1109,7 @@ function hashPassword_(password, salt) {
                       <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${s.status === '正取' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(s.status)}</span>
                       <span class="font-bold text-stone-100 text-sm truncate">${escapeHtml(r.title)}</span>
                     </div>
-                    <div class="text-xs text-stone-400 mt-1">${escapeHtml(r.date)} ${escapeHtml(r.time)} · 報名角色：${escapeHtml(s.ign)}（${escapeHtml(s.role)}）</div>
+                    <div class="text-xs text-stone-400 mt-1">${escapeHtml(r.date)} ${escapeHtml(r.time)} · 角色：${escapeHtml(s.ign)}（${escapeHtml(s.role)}）</div>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
                     <button data-open-raid="${escapeHtml(r.raidId)}" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs text-stone-200">詳情</button>
@@ -1170,25 +1122,230 @@ function hashPassword_(password, salt) {
         </div>
       `;
 
-      const createBtn = document.getElementById('mineCreateBtn');
-      if (createBtn) createBtn.addEventListener('click', openCreateRaidModal);
+      document.getElementById('mineCreateBtn').addEventListener('click', openCreateRaidModal);
       box.querySelectorAll('[data-open-raid]').forEach(b => b.addEventListener('click', () => openRaidDetail(b.dataset.openRaid)));
       box.querySelectorAll('[data-host-status]').forEach(sel => {
         sel.addEventListener('change', async () => {
           const res = await api.call('updateRaidStatus', state.token, sel.dataset.hostStatus, sel.value);
           if (res.ok) {
-            state.raids = res.data.raids;
-            state.signups = res.data.signups;
+            state.raids = res.data.raids; state.signups = res.data.signups;
             showToast(`狀態已更新為「${sel.value}」`, 'success');
             refreshAll();
-          } else {
-            showToast(res.error || '更新失敗', 'error');
-          }
+          } else showToast(res.error || '更新失敗', 'error');
         });
       });
-      box.querySelectorAll('[data-cancel-signup]').forEach(btn => {
-        btn.addEventListener('click', () => handleCancelSignup(btn.dataset.cancelSignup));
+      box.querySelectorAll('[data-cancel-signup]').forEach(btn => btn.addEventListener('click', () => handleCancelSignup(btn.dataset.cancelSignup)));
+    }
+
+    // PROFILE PAGE: Account (immutable username) + Change Password + Up to 3 Characters
+    function renderProfile() {
+      const box = document.getElementById('profileContent');
+      if (!state.user) {
+        box.innerHTML = `<div class="glass-card rounded-2xl p-10 text-center space-y-4"><div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto"><i data-lucide="user-cog" class="w-7 h-7 text-amber-400"></i></div><div><h2 class="text-lg font-bold text-white">請先登入帳號</h2><p class="text-sm text-stone-400 mt-1">登入後即可修改密碼與管理你的遊戲角色（最多 3 支）。</p></div><button id="profileLoginBtn" class="ember-btn px-5 py-2.5 rounded-xl text-white font-bold text-sm">立即登入 / 註冊</button></div>`;
+        document.getElementById('profileLoginBtn').addEventListener('click', () => { switchAuthTab('login'); openModal('authModal'); });
+        return;
+      }
+
+      const editingChar = state.editingCharId ? state.characters.find(c => c.charId === state.editingCharId) : null;
+      const reachedLimit = !editingChar && state.characters.length >= MAX_CHARS;
+
+      box.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Column: Account Info + Change Password -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="glass-card rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-amber-100 flex items-center gap-2">
+                  <i data-lucide="badge-check" class="w-5 h-5 text-amber-400"></i>
+                  帳號基本資料
+                </h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${isAdmin() ? 'bg-red-500/20 text-red-300 border-red-500/35' : 'bg-stone-800 text-stone-300 border-stone-700'}">
+                  ${isAdmin() ? '管理員帳號' : '一般會員'}
+                </span>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-400 mb-1">登入帳號（不可更改）</label>
+                <div class="relative">
+                  <input type="text" value="${escapeHtml(state.user.username)}" readonly disabled class="w-full bg-stone-950/90 border border-stone-800 text-stone-400 rounded-xl px-3.5 py-2.5 text-sm font-mono cursor-not-allowed" />
+                  <i data-lucide="lock" class="w-4 h-4 text-stone-500 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                </div>
+              </div>
+              <form id="profileContactForm" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-medium text-stone-300 mb-1">Discord ID（選填，方便聯繫）</label>
+                  <input name="discordId" value="${escapeHtml(state.user.discordId || '')}" placeholder="例：maple_player#1234" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-sm outline-none" />
+                </div>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 text-xs font-semibold">儲存 Discord 資訊</button>
+              </form>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-4">
+              <h2 class="text-lg font-bold text-amber-100 flex items-center gap-2">
+                <i data-lucide="key-round" class="w-5 h-5 text-orange-400"></i>
+                修改登入密碼
+              </h2>
+              <form id="changePasswordForm" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-medium text-stone-300 mb-1">目前密碼 *</label>
+                  <input name="currentPassword" type="password" required placeholder="輸入目前使用的密碼" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-stone-300 mb-1">新密碼（至少 4 碼）*</label>
+                  <input name="newPassword" type="password" required minlength="4" placeholder="輸入新密碼" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-stone-300 mb-1">確認新密碼 *</label>
+                  <input name="confirmPassword" type="password" required minlength="4" placeholder="再輸入一次新密碼" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2 text-sm outline-none" />
+                </div>
+                <p id="pwError" class="text-xs text-red-400 hidden"></p>
+                <button type="submit" class="w-full ember-btn py-2.5 rounded-xl text-white text-sm font-bold">確認修改密碼</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Right Column: My Characters (Max 3) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-lg font-bold text-amber-100 flex items-center gap-2">
+                    <i data-lucide="users" class="w-5 h-5 text-sky-400"></i>
+                    我的遊戲角色管理
+                  </h2>
+                  <p class="text-xs text-stone-400 mt-0.5">報名遠征團時可直接下拉選擇已建立的角色，免重複輸入</p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold border ${state.characters.length >= MAX_CHARS ? 'bg-amber-500/20 text-amber-200 border-amber-500/35' : 'bg-sky-500/15 text-sky-300 border-sky-500/30'}">
+                  ${state.characters.length} / ${MAX_CHARS} 支
+                </span>
+              </div>
+
+              <!-- Character List -->
+              <div class="space-y-2.5">
+                ${state.characters.length ? state.characters.map((c, idx) => `
+                  <div class="bg-stone-900/80 border border-stone-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300 font-black text-sm shrink-0">${idx + 1}</div>
+                      <div>
+                        <div class="font-bold text-stone-100 text-sm flex items-center gap-2">
+                          ${escapeHtml(c.ign)}
+                          <span class="text-xs font-normal text-amber-300">Lv.${c.level}</span>
+                        </div>
+                        <div class="text-xs text-stone-400 mt-0.5">${escapeHtml(c.job)}${c.note ? ` · ${escapeHtml(c.note)}` : ''}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button data-edit-char="${escapeHtml(c.charId)}" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs text-stone-200 border border-stone-700">編輯</button>
+                      <button data-del-char="${escapeHtml(c.charId)}" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-xs text-red-300 border border-red-500/25">刪除</button>
+                    </div>
+                  </div>
+                `).join('') : `<div class="p-6 rounded-xl bg-stone-900/50 border border-dashed border-stone-700 text-center text-sm text-stone-400">尚未建立任何角色，請在下方新增你的第一支角色！</div>`}
+              </div>
+
+              <!-- Add / Edit Character Form -->
+              <div class="border-t border-stone-800 pt-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-bold text-amber-200">${editingChar ? `編輯角色：${escapeHtml(editingChar.ign)}` : (reachedLimit ? '已達角色數量上限（3 / 3）' : '新增角色')}</h3>
+                  ${editingChar ? '<button id="cancelEditCharBtn" class="text-xs text-stone-400 hover:text-stone-200">取消編輯</button>' : ''}
+                </div>
+                ${reachedLimit ? `
+                  <p class="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-xl p-3">每個帳號最多只能建立 3 支角色。若要新增新角色，請先刪除或編輯上方其中一支角色。</p>
+                ` : `
+                  <form id="saveCharForm" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label class="block text-xs text-stone-300 mb-1">遊戲角色 ID (IGN) *</label>
+                        <input name="ign" required value="${escapeHtml(editingChar ? editingChar.ign : '')}" placeholder="例：冰雷小法師" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
+                      </div>
+                      <div>
+                        <label class="block text-xs text-stone-300 mb-1">經典職業 *</label>
+                        <select name="job" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none">
+                          ${JOBS.map(j => `<option value="${escapeHtml(j)}" ${editingChar && editingChar.job === j ? 'selected' : ''}>${escapeHtml(j)}</option>`).join('')}
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-xs text-stone-300 mb-1">等級（1～200）*</label>
+                        <input name="level" type="number" required min="1" max="200" value="${editingChar ? editingChar.level : 120}" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                      <div class="sm:col-span-2">
+                        <label class="block text-xs text-stone-300 mb-1">備註（選填）</label>
+                        <input name="note" value="${escapeHtml(editingChar ? editingChar.note : '')}" placeholder="例：主號 / 可放聖火 / 無炎需要撿盔" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" />
+                      </div>
+                      <button type="submit" class="ember-btn py-2.5 px-4 rounded-xl text-white text-sm font-bold">${editingChar ? '儲存變更' : '+ 新增角色'}</button>
+                    </div>
+                  </form>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('profileContactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await api.call('updateProfile', state.token, { discordId: fd.get('discordId') });
+        if (res.ok) { state.user = res.user; showToast('Discord 聯絡資訊已更新', 'success'); renderAuthArea(); }
+        else showToast(res.error || '更新失敗', 'error');
       });
+
+      document.getElementById('changePasswordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const errEl = document.getElementById('pwError');
+        const currentPassword = fd.get('currentPassword');
+        const newPassword = fd.get('newPassword');
+        const confirmPassword = fd.get('confirmPassword');
+        if (newPassword !== confirmPassword) {
+          errEl.textContent = '兩次輸入的新密碼不一致';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const res = await api.call('changePassword', state.token, { currentPassword, newPassword });
+        if (res.ok) {
+          errEl.classList.add('hidden');
+          e.target.reset();
+          showToast('密碼已成功修改！下次請使用新密碼登入', 'success');
+        } else {
+          errEl.textContent = res.error || '修改失敗';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      box.querySelectorAll('[data-edit-char]').forEach(btn => {
+        btn.addEventListener('click', () => { state.editingCharId = btn.dataset.editChar; renderProfile(); lucide.createIcons(); });
+      });
+      const cancelEdit = document.getElementById('cancelEditCharBtn');
+      if (cancelEdit) cancelEdit.addEventListener('click', () => { state.editingCharId = null; renderProfile(); lucide.createIcons(); });
+
+      box.querySelectorAll('[data-del-char]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const res = await api.call('deleteCharacter', state.token, btn.dataset.delChar);
+          if (res.ok) {
+            state.characters = res.characters;
+            if (state.editingCharId === btn.dataset.delChar) state.editingCharId = null;
+            showToast('已刪除角色', 'info');
+            refreshAll();
+          } else showToast(res.error || '刪除失敗', 'error');
+        });
+      });
+
+      const saveForm = document.getElementById('saveCharForm');
+      if (saveForm) {
+        saveForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const payload = Object.fromEntries(new FormData(saveForm).entries());
+          if (state.editingCharId) payload.charId = state.editingCharId;
+          const res = await api.call('saveCharacter', state.token, payload);
+          if (res.ok) {
+            state.characters = res.characters;
+            state.editingCharId = null;
+            showToast(payload.charId ? '角色資料已更新' : '新角色建立成功！', 'success');
+            refreshAll();
+          } else showToast(res.error || '儲存失敗', 'error');
+        });
+      }
     }
 
     function openRaidDetail(raidId) {
@@ -1203,8 +1360,9 @@ function hashPassword_(password, salt) {
       const list = getRaidSignups(r.raidId);
       const main = list.filter(s => s.status === '正取');
       const wait = list.filter(s => s.status === '候補');
-      const isHost = state.user && state.user.userId === r.hostUserId;
+      const canManage = isAdmin() || (state.user && state.user.userId === r.hostUserId);
       const mySignup = state.user ? list.find(s => s.userId === state.user.userId) : null;
+      const defaultChar = state.characters[0] || { ign: state.user ? state.user.username : '', job: JOBS[0], level: 120 };
 
       const roleSummary = ROLES.map(role => {
         const c = main.filter(s => s.role === role.id).length;
@@ -1233,7 +1391,6 @@ function hashPassword_(password, salt) {
         </div>
 
         <div class="p-5 sm:p-6 space-y-6">
-          <!-- Raid Info Grid -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div class="bg-stone-900/75 border border-stone-800 rounded-xl p-3.5 space-y-1.5">
               <div class="flex justify-between"><span class="text-stone-400">開打時間</span><span class="text-amber-200 font-bold">${escapeHtml(r.date)} ${escapeHtml(r.time)}</span></div>
@@ -1249,91 +1406,53 @@ function hashPassword_(password, salt) {
             </div>
           </div>
 
-          ${(r.potionsNote || r.note) ? `
-            <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3.5 text-xs space-y-1 text-amber-100/90">
-              ${r.potionsNote ? `<div><strong class="text-amber-300">藥水補給：</strong>${escapeHtml(r.potionsNote)}</div>` : ''}
-              ${r.note ? `<div><strong class="text-amber-300">團長備註：</strong>${escapeHtml(r.note)}</div>` : ''}
-            </div>
-          ` : ''}
+          ${(r.potionsNote || r.note) ? `<div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3.5 text-xs space-y-1 text-amber-100/90">${r.potionsNote ? `<div><strong class="text-amber-300">藥水補給：</strong>${escapeHtml(r.potionsNote)}</div>` : ''}${r.note ? `<div><strong class="text-amber-300">團長備註：</strong>${escapeHtml(r.note)}</div>` : ''}</div>` : ''}
 
-          <!-- Role Summary -->
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs text-stone-400 font-medium">目前正取職責：</span>
             ${roleSummary || '<span class="text-xs text-stone-500">尚無人報名</span>'}
           </div>
 
-          <!-- Sign-up Form or Joined Status -->
           <div class="bg-stone-900/85 border border-amber-500/25 rounded-2xl p-4 sm:p-5">
             ${!state.user ? `
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="text-sm text-stone-200">登入帳號即可快速報名此遠征團（可替分身填寫不同角色 ID）。</div>
+                <div class="text-sm text-stone-200">登入帳號即可選擇已建立的角色快速報名。</div>
                 <button id="detailLoginBtn" class="ember-btn px-4 py-2 rounded-xl text-white text-sm font-bold shrink-0">登入 / 註冊報名</button>
               </div>
             ` : mySignup ? `
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="text-sm">
-                  <span class="px-2 py-0.5 rounded-full text-xs font-bold mr-2 ${mySignup.status === '正取' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(mySignup.status)}</span>
-                  已用角色 <strong class="text-amber-200">${escapeHtml(mySignup.ign)}</strong>（${escapeHtml(mySignup.role)}）完成報名！
-                </div>
+                <div class="text-sm"><span class="px-2 py-0.5 rounded-full text-xs font-bold mr-2 ${mySignup.status === '正取' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(mySignup.status)}</span>已使用角色 <strong class="text-amber-200">${escapeHtml(mySignup.ign)}</strong>（${escapeHtml(mySignup.role)}）完成報名！</div>
                 <button data-cancel-signup="${escapeHtml(mySignup.signupId)}" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-semibold shrink-0">取消我的報名</button>
               </div>
             ` : (r.status === '招募中' || r.status === '已額滿') ? `
               <form id="signupForm" class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-sm font-bold text-amber-200">
-                    ${main.length < r.maxMembers ? '我要報名（目前尚有正取名額）' : '正取已滿，送出後將排入候補名單'}
-                  </h3>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-amber-200">${main.length < r.maxMembers ? '我要報名（尚有正取名額）' : '正取已滿，將排入候補名單'}</h3>
+                  ${state.characters.length ? `
+                    <div class="flex items-center gap-2 text-xs">
+                      <span class="text-stone-400">快速套用角色：</span>
+                      <select id="pickCharSelect" class="bg-stone-950 border border-amber-500/35 rounded-lg px-2.5 py-1 text-amber-200 outline-none">
+                        ${state.characters.map((c, i) => `<option value="${i}">${escapeHtml(c.ign)} (${escapeHtml(c.job)} Lv.${c.level})</option>`).join('')}
+                      </select>
+                    </div>
+                  ` : `<button type="button" id="goCreateCharBtn" class="text-xs text-sky-300 hover:underline">前往「個人資料」建立角色 →</button>`}
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">報名角色 ID</label>
-                    <input name="ign" required value="${escapeHtml(state.user.ign)}" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">職業</label>
-                    <select name="job" class="job-select-modal w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none">
-                      ${JOBS.map(j => `<option value="${escapeHtml(j)}" ${j === state.user.job ? 'selected' : ''}>${escapeHtml(j)}</option>`).join('')}
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">等級</label>
-                    <input name="level" type="number" min="1" max="200" required value="${state.user.level}" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">擔任職責</label>
-                    <select name="role" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none">
-                      ${ROLES.map(rl => `<option value="${rl.id}">${rl.id}</option>`).join('')}
-                    </select>
-                  </div>
+                  <div><label class="block text-[11px] text-stone-400 mb-1">報名角色 ID</label><input id="suIgn" name="ign" required value="${escapeHtml(defaultChar.ign)}" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none" /></div>
+                  <div><label class="block text-[11px] text-stone-400 mb-1">職業</label><select id="suJob" name="job" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none">${JOBS.map(j => `<option value="${escapeHtml(j)}" ${j === defaultChar.job ? 'selected' : ''}>${escapeHtml(j)}</option>`).join('')}</select></div>
+                  <div><label class="block text-[11px] text-stone-400 mb-1">等級</label><input id="suLevel" name="level" type="number" min="1" max="200" required value="${defaultChar.level}" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none" /></div>
+                  <div><label class="block text-[11px] text-stone-400 mb-1">擔任職責</label><select name="role" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none">${ROLES.map(rl => `<option value="${rl.id}">${rl.id}</option>`).join('')}</select></div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
-                  <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">自備火焰之眼？</label>
-                    <select name="hasEye" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none">
-                      <option value="否">否</option>
-                      <option value="是">是（已自備）</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">需要炎魔頭盔？</label>
-                    <select name="needHelm" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none">
-                      <option value="否">否</option>
-                      <option value="是">是（需求炎盔）</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">備註（晚到/血量）</label>
-                    <input name="note" placeholder="選填" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none" />
-                  </div>
-                  <button type="submit" class="ember-btn py-2 px-4 rounded-xl text-white text-xs font-bold">
-                    ${main.length < r.maxMembers ? '確認報名' : '加入候補'}
-                  </button>
+                  <div><label class="block text-[11px] text-stone-400 mb-1">自備火焰之眼？</label><select name="hasEye" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none"><option value="否">否</option><option value="是">是（已自備）</option></select></div>
+                  <div><label class="block text-[11px] text-stone-400 mb-1">需要炎魔頭盔？</label><select name="needHelm" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none"><option value="否">否</option><option value="是">是（需求炎盔）</option></select></div>
+                  <div><label class="block text-[11px] text-stone-400 mb-1">備註（晚到/血量）</label><input name="note" placeholder="選填" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-xs outline-none" /></div>
+                  <button type="submit" class="ember-btn py-2 px-4 rounded-xl text-white text-xs font-bold">${main.length < r.maxMembers ? '確認報名' : '加入候補'}</button>
                 </div>
               </form>
             ` : `<p class="text-sm text-stone-400">此遠征團目前狀態為「${escapeHtml(r.status)}」，已關閉報名。</p>`}
           </div>
 
-          <!-- Roster Tables -->
           <div class="space-y-4">
             <div>
               <h4 class="text-sm font-bold text-stone-100 mb-2">正取名單（${main.length} / ${r.maxMembers}）</h4>
@@ -1341,13 +1460,9 @@ function hashPassword_(password, salt) {
                 <table class="w-full text-xs text-left">
                   <thead class="bg-stone-900 text-stone-400">
                     <tr>
-                      <th class="px-3 py-2">#</th>
-                      <th class="px-3 py-2">角色 ID</th>
-                      <th class="px-3 py-2">職業 / 等級</th>
-                      <th class="px-3 py-2">職責</th>
-                      <th class="px-3 py-2">火眼 / 炎盔</th>
-                      <th class="px-3 py-2">備註</th>
-                      ${isHost ? '<th class="px-3 py-2 text-right">管理</th>' : ''}
+                      <th class="px-3 py-2">#</th><th class="px-3 py-2">角色 ID</th><th class="px-3 py-2">職業 / 等級</th>
+                      <th class="px-3 py-2">職責</th><th class="px-3 py-2">火眼 / 炎盔</th><th class="px-3 py-2">備註</th>
+                      ${canManage ? '<th class="px-3 py-2 text-right">管理</th>' : ''}
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-stone-800/80">
@@ -1357,32 +1472,23 @@ function hashPassword_(password, salt) {
                         <td class="px-3 py-2 font-semibold text-amber-100">${escapeHtml(s.ign)}</td>
                         <td class="px-3 py-2 text-stone-300">${escapeHtml(s.job)} <span class="text-stone-500">Lv.${s.level}</span></td>
                         <td class="px-3 py-2"><span class="px-1.5 py-0.5 rounded border text-[11px] ${(ROLES.find(x => x.id === s.role) || ROLES[0]).color}">${escapeHtml(s.role)}</span></td>
-                        <td class="px-3 py-2 space-x-1">
-                          ${s.hasEye === '是' ? '<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 text-[10px]">火眼</span>' : ''}
-                          ${s.needHelm === '是' ? '<span class="px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 text-[10px]">求盔</span>' : ''}
-                          ${s.hasEye !== '是' && s.needHelm !== '是' ? '<span class="text-stone-600">—</span>' : ''}
-                        </td>
+                        <td class="px-3 py-2 space-x-1">${s.hasEye === '是' ? '<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 text-[10px]">火眼</span>' : ''}${s.needHelm === '是' ? '<span class="px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 text-[10px]">求盔</span>' : ''}${s.hasEye !== '是' && s.needHelm !== '是' ? '<span class="text-stone-600">—</span>' : ''}</td>
                         <td class="px-3 py-2 text-stone-400">${escapeHtml(s.note || '—')}</td>
-                        ${isHost ? `<td class="px-3 py-2 text-right"><button data-cancel-signup="${escapeHtml(s.signupId)}" class="text-red-400 hover:text-red-300 text-[11px]">移除</button></td>` : ''}
+                        ${canManage ? `<td class="px-3 py-2 text-right"><button data-cancel-signup="${escapeHtml(s.signupId)}" class="text-red-400 hover:text-red-300 text-[11px]">移除</button></td>` : ''}
                       </tr>
-                    `).join('') : `<tr><td colspan="${isHost ? 7 : 6}" class="px-3 py-6 text-center text-stone-500">目前尚無正取團員</td></tr>`}
+                    `).join('') : `<tr><td colspan="${canManage ? 7 : 6}" class="px-3 py-6 text-center text-stone-500">目前尚無正取團員</td></tr>`}
                   </tbody>
                 </table>
               </div>
             </div>
-
             ${wait.length ? `
               <div>
                 <h4 class="text-sm font-bold text-amber-300 mb-2">候補名單（${wait.length}，正取取消時將自動遞補）</h4>
                 <div class="space-y-1.5">
                   ${wait.map((s, idx) => `
                     <div class="flex items-center justify-between bg-stone-900/60 border border-stone-800 rounded-xl px-3.5 py-2 text-xs">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-amber-400 font-mono">候補 #${idx + 1}</span>
-                        <span class="font-semibold text-stone-100">${escapeHtml(s.ign)}</span>
-                        <span class="text-stone-400">${escapeHtml(s.job)} Lv.${s.level} · ${escapeHtml(s.role)}</span>
-                      </div>
-                      ${(isHost || (state.user && state.user.userId === s.userId)) ? `<button data-cancel-signup="${escapeHtml(s.signupId)}" class="text-red-400 hover:text-red-300 text-[11px]">取消</button>` : ''}
+                      <div class="flex flex-wrap items-center gap-2"><span class="text-amber-400 font-mono">候補 #${idx + 1}</span><span class="font-semibold text-stone-100">${escapeHtml(s.ign)}</span><span class="text-stone-400">${escapeHtml(s.job)} Lv.${s.level} · ${escapeHtml(s.role)}</span></div>
+                      ${(canManage || (state.user && state.user.userId === s.userId)) ? `<button data-cancel-signup="${escapeHtml(s.signupId)}" class="text-red-400 hover:text-red-300 text-[11px]">取消</button>` : ''}
                     </div>
                   `).join('')}
                 </div>
@@ -1392,29 +1498,35 @@ function hashPassword_(password, salt) {
         </div>
       `;
 
-      // Bind modal events
       body.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
       const detailLoginBtn = document.getElementById('detailLoginBtn');
       if (detailLoginBtn) detailLoginBtn.addEventListener('click', () => { closeModal('raidDetailModal'); switchAuthTab('login'); openModal('authModal'); });
+      const goCreateCharBtn = document.getElementById('goCreateCharBtn');
+      if (goCreateCharBtn) goCreateCharBtn.addEventListener('click', () => { closeModal('raidDetailModal'); switchTab('profile'); });
+      const pickChar = document.getElementById('pickCharSelect');
+      if (pickChar) {
+        pickChar.addEventListener('change', () => {
+          const c = state.characters[Number(pickChar.value)];
+          if (!c) return;
+          document.getElementById('suIgn').value = c.ign;
+          document.getElementById('suJob').value = c.job;
+          document.getElementById('suLevel').value = c.level;
+        });
+      }
       body.querySelectorAll('[data-cancel-signup]').forEach(b => b.addEventListener('click', () => handleCancelSignup(b.dataset.cancelSignup)));
 
       const signupForm = document.getElementById('signupForm');
       if (signupForm) {
         signupForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const fd = new FormData(signupForm);
-          const payload = Object.fromEntries(fd.entries());
+          const payload = Object.fromEntries(new FormData(signupForm).entries());
           payload.raidId = r.raidId;
           const res = await api.call('signupRaid', state.token, payload);
           if (res.ok) {
-            state.raids = res.data.raids;
-            state.signups = res.data.signups;
+            state.raids = res.data.raids; state.signups = res.data.signups;
             showToast(`報名成功！已列為「${res.status}」`, 'success');
-            refreshAll();
-            renderRaidDetail();
-          } else {
-            showToast(res.error || '報名失敗', 'error');
-          }
+            refreshAll(); renderRaidDetail();
+          } else showToast(res.error || '報名失敗', 'error');
         });
       }
 
@@ -1430,12 +1542,11 @@ function hashPassword_(password, salt) {
         ];
         copyText(lines.join('\n'), '已複製 Discord 公告格式名單！');
       });
-
       lucide.createIcons();
     }
 
     // =========================================================================
-    // Auth & CRUD Handlers
+    // Auth & Actions
     // =========================================================================
     function switchAuthTab(mode) {
       const isLogin = mode === 'login';
@@ -1449,9 +1560,8 @@ function hashPassword_(password, salt) {
 
     async function handleLogout() {
       await api.call('logoutUser', state.token);
-      state.token = '';
-      state.user = null;
-      safeSetStorage('zakum_token', '');
+      state.token = ''; state.user = null; state.characters = []; state.editingCharId = null;
+      safeSetStorage('zakum_token_v2', '');
       showToast('已登出帳號', 'info');
       refreshAll();
     }
@@ -1459,29 +1569,27 @@ function hashPassword_(password, salt) {
     async function handleCancelSignup(signupId) {
       const res = await api.call('cancelSignup', state.token, signupId);
       if (res.ok) {
-        state.raids = res.data.raids;
-        state.signups = res.data.signups;
+        state.raids = res.data.raids; state.signups = res.data.signups;
         showToast('已取消報名（若有候補已自動遞補）', 'info');
         refreshAll();
-        if (!document.getElementById('raidDetailModal').classList.contains('hidden')) {
-          renderRaidDetail();
-        }
-      } else {
-        showToast(res.error || '操作失敗', 'error');
-      }
+        if (!document.getElementById('raidDetailModal').classList.contains('hidden')) renderRaidDetail();
+      } else showToast(res.error || '操作失敗', 'error');
     }
 
     function openCreateRaidModal() {
       if (!state.user) {
         showToast('請先登入或註冊後再發起遠征團', 'info');
-        switchAuthTab('login');
-        openModal('authModal');
+        switchAuthTab('login'); openModal('authModal');
         return;
       }
-      const dateInput = document.querySelector('#createRaidForm input[name="date"]');
-      if (!dateInput.value) {
-        dateInput.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const hostSel = document.getElementById('createRaidHostChar');
+      if (state.characters.length) {
+        hostSel.innerHTML = state.characters.map(c => `<option value="${escapeHtml(c.ign)}">${escapeHtml(c.ign)} (Lv.${c.level})</option>`).join('');
+      } else {
+        hostSel.innerHTML = `<option value="${escapeHtml(state.user.username)}">${escapeHtml(state.user.username)}（帳號名稱）</option>`;
       }
+      const dateInput = document.querySelector('#createRaidForm input[name="date"]');
+      if (!dateInput.value) dateInput.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
       openModal('createRaidModal');
     }
 
@@ -1490,127 +1598,83 @@ function hashPassword_(password, salt) {
       renderKPIs();
       renderRaidList();
       if (state.tab === 'mine') renderMine();
+      if (state.tab === 'profile') renderProfile();
       lucide.createIcons();
     }
 
-    // =========================================================================
-    // Init
-    // =========================================================================
     async function init() {
-      populateJobSelects();
       document.getElementById('gasCodePreview').textContent = GAS_CODE_SNIPPET;
-
-      // Update DB badge
       const badge = document.getElementById('dbModeBadge');
       if (IS_GAS) {
         badge.className = 'hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 shrink-0';
         badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Google 試算表已連線';
       }
 
-      // Restore session & load data
       if (state.token) {
         const sRes = await api.call('checkSession', state.token);
-        if (sRes.ok) state.user = sRes.user;
-        else { state.token = ''; safeSetStorage('zakum_token', ''); }
+        if (sRes.ok) { state.user = sRes.user; state.characters = sRes.characters || []; }
+        else { state.token = ''; safeSetStorage('zakum_token_v2', ''); }
       }
       const dRes = await api.call('getDashboardData');
-      if (dRes.ok) {
-        state.raids = dRes.raids || [];
-        state.signups = dRes.signups || [];
-      }
+      if (dRes.ok) { state.raids = dRes.raids || []; state.signups = dRes.signups || []; }
 
-      // Tabs
-      document.querySelectorAll('.tab-btn, .tab-btn-mobile').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-
-      // Modal close buttons & backdrop clicks
-      document.querySelectorAll('[data-close]').forEach(btn => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.close));
-      });
+      document.querySelectorAll('.tab-btn, .tab-btn-mobile').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
       ['authModal', 'createRaidModal', 'raidDetailModal'].forEach(id => {
-        document.getElementById(id).addEventListener('click', (e) => {
-          if (e.target.id === id) closeModal(id);
-        });
+        document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) closeModal(id); });
       });
 
-      // Auth tab switches
       document.getElementById('authTabLogin').addEventListener('click', () => switchAuthTab('login'));
       document.getElementById('authTabRegister').addEventListener('click', () => switchAuthTab('register'));
+      document.getElementById('fillAdminBtn').addEventListener('click', () => {
+        const f = document.getElementById('loginForm'); f.username.value = 'admin'; f.password.value = '2468';
+      });
       document.getElementById('fillDemoBtn').addEventListener('click', () => {
-        const f = document.getElementById('loginForm');
-        f.username.value = 'demo';
-        f.password.value = '123456';
+        const f = document.getElementById('loginForm'); f.username.value = 'demo'; f.password.value = '123456';
       });
 
-      // Login submit
       document.getElementById('loginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const fd = new FormData(e.target);
-        const res = await api.call('loginUser', Object.fromEntries(fd.entries()));
+        const res = await api.call('loginUser', Object.fromEntries(new FormData(e.target).entries()));
         const errEl = document.getElementById('loginError');
         if (res.ok) {
-          state.token = res.token;
-          state.user = res.user;
-          safeSetStorage('zakum_token', res.token);
-          closeModal('authModal');
-          e.target.reset();
-          showToast(`歡迎回來，${res.user.ign}！`, 'success');
+          state.token = res.token; state.user = res.user; state.characters = res.characters || [];
+          safeSetStorage('zakum_token_v2', res.token);
+          closeModal('authModal'); e.target.reset();
+          showToast(`歡迎回來，${res.user.username}！`, 'success');
           refreshAll();
-        } else {
-          errEl.textContent = res.error || '登入失敗';
-          errEl.classList.remove('hidden');
-        }
+        } else { errEl.textContent = res.error || '登入失敗'; errEl.classList.remove('hidden'); }
       });
 
-      // Register submit
       document.getElementById('registerForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const fd = new FormData(e.target);
-        const res = await api.call('registerUser', Object.fromEntries(fd.entries()));
+        const res = await api.call('registerUser', Object.fromEntries(new FormData(e.target).entries()));
         const errEl = document.getElementById('registerError');
         if (res.ok) {
-          state.token = res.token;
-          state.user = res.user;
-          safeSetStorage('zakum_token', res.token);
-          closeModal('authModal');
-          e.target.reset();
-          showToast(`註冊成功！歡迎加入，${res.user.ign}`, 'success');
-          refreshAll();
-        } else {
-          errEl.textContent = res.error || '註冊失敗';
-          errEl.classList.remove('hidden');
-        }
+          state.token = res.token; state.user = res.user; state.characters = [];
+          safeSetStorage('zakum_token_v2', res.token);
+          closeModal('authModal'); e.target.reset();
+          showToast('註冊成功！請前往「個人資料」建立角色', 'success');
+          switchTab('profile'); refreshAll();
+        } else { errEl.textContent = res.error || '註冊失敗'; errEl.classList.remove('hidden'); }
       });
 
-      // Create Raid button & submit
       document.getElementById('heroCreateBtn').addEventListener('click', openCreateRaidModal);
       document.getElementById('createRaidForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const fd = new FormData(e.target);
-        const res = await api.call('createRaid', state.token, Object.fromEntries(fd.entries()));
+        const res = await api.call('createRaid', state.token, Object.fromEntries(new FormData(e.target).entries()));
         if (res.ok) {
-          state.raids = res.data.raids;
-          state.signups = res.data.signups;
-          closeModal('createRaidModal');
-          e.target.reset();
+          state.raids = res.data.raids; state.signups = res.data.signups;
+          closeModal('createRaidModal'); e.target.reset();
           showToast('遠征團已開立成功！', 'success');
-          switchTab('lobby');
-          refreshAll();
-        } else {
-          showToast(res.error || '開團失敗', 'error');
-        }
+          switchTab('lobby'); refreshAll();
+        } else showToast(res.error || '開團失敗', 'error');
       });
 
-      // Search & Filters
       document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderRaidList(); lucide.createIcons(); });
       document.getElementById('serverFilter').addEventListener('change', (e) => { state.serverFilter = e.target.value; renderRaidList(); lucide.createIcons(); });
       document.getElementById('statusFilter').addEventListener('change', (e) => { state.statusFilter = e.target.value; renderRaidList(); lucide.createIcons(); });
-
-      // Copy GAS Code
-      document.getElementById('copyGasBtn').addEventListener('click', () => {
-        copyText(GAS_CODE_SNIPPET, '已複製 Code.gs 核心程式（完整版請參考下載包）');
-      });
+      document.getElementById('copyGasBtn').addEventListener('click', () => copyText(GAS_CODE_SNIPPET, '已複製 Code.gs 核心摘要'));
 
       switchTab('lobby');
       refreshAll();
