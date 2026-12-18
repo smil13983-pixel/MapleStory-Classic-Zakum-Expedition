@@ -382,7 +382,7 @@ const HEADERS = {
     // Backend Adapter: GAS vs Local Demo DB (v4)
     // =========================================================================
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
-    const STORAGE_KEY = 'zakum_expedition_demo_v5';
+    const STORAGE_KEY = 'zakum_expedition_demo_v7';
 
     function safeGetStorage(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function safeSetStorage(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
@@ -410,27 +410,27 @@ const HEADERS = {
           { userId: 'U-demo001', username: 'demo', passwordHash: simpleHash('123456', 'saltDemo'), salt: 'saltDemo', role: 'user', discordId: 'dragon#7788', avatar: '' }
         ],
         characters: [
-          { charId: 'C-admin01', userId: 'U-admin01', ign: '系統管理員', job: '龍騎士（火）', level: 120, note: '總團長管理號' },
-          { charId: 'C-demo01', userId: 'U-demo001', ign: '火焰龍騎士', job: '龍騎士（火）', level: 115, note: '主號・聖火' },
-          { charId: 'C-demo02', userId: 'U-demo001', ign: '祈禱小天使', job: '祭司（補）', level: 108, note: '分身・補師' }
+          { charId: 'C-admin01', userId: 'U-admin01', ign: '系統管理員', job: '龍騎士（火）', level: 120, guild: '炎魔指揮部', note: '總團長管理號' },
+          { charId: 'C-demo01', userId: 'U-demo001', ign: '火焰龍騎士', job: '龍騎士（火）', level: 115, guild: '烈焰同盟', note: '主號・聖火' },
+          { charId: 'C-demo02', userId: 'U-demo001', ign: '祈禱小天使', job: '祭司（補）', level: 108, guild: '烈焰同盟', note: '分身・補師' }
         ],
         raids: [
           { raidId: 'R-001', title: '週六晚間炎魔速刷團（缺 1 祭司 1 撿盔）', hostUserId: 'U-demo001', hostIgn: '火焰龍騎士', date: tomorrow, time: '21:00', minLevel: 95, maxMembers: 12, lootRule: '依職業認領', status: '招募中', createdAt: '2026-12-18 20:00:00' },
           { raidId: 'R-002', title: '新手友善教學炎團（歡迎無炎來撿盔）', hostUserId: 'U-admin01', hostIgn: '系統管理員', date: dayAfter, time: '20:30', minLevel: 85, maxMembers: 18, lootRule: '賣掉平分楓幣', status: '招募中', createdAt: '2026-12-18 22:15:00' }
         ],
         signups: [
-          { signupId: 'S-1', raidId: 'R-001', userId: 'U-demo001', ign: '火焰龍騎士', job: '龍騎士（火）', level: 115, role: '聖火(火)', hasEye: '是', needHelm: '否', note: '準時開場', partyNo: '1', status: '正取', createdAt: '2026-12-18 20:01:00' },
-          { signupId: 'S-2', raidId: 'R-001', userId: 'U-guest1', ign: '暗殺爆擊王', job: '暗殺者', level: 112, role: '主力輸出', hasEye: '否', needHelm: '否', note: '雙飛斬輸出', partyNo: '1', status: '正取', createdAt: '2026-12-18 20:10:00' },
-          { signupId: 'S-3', raidId: 'R-001', userId: 'U-guest2', ign: '暴風遊俠', job: '遊俠', level: 106, role: '主力輸出', hasEye: '是', needHelm: '否', note: '帶箭矢滿包', partyNo: '1', status: '正取', createdAt: '2026-12-18 20:14:00' },
-          { signupId: 'S-4', raidId: 'R-001', userId: 'U-guest3', ign: '小刀慢慢丟', job: '神偷', level: 92, role: '撿炎盔', hasEye: '否', needHelm: '是', note: '第一次撿盔', partyNo: '2', status: '正取', createdAt: '2026-12-18 20:30:00' },
-          { signupId: 'S-5', raidId: 'R-002', userId: 'U-admin01', ign: '系統管理員', job: '龍騎士（火）', level: 120, role: '聖火(火)', hasEye: '是', needHelm: '否', note: '教學指揮', partyNo: '1', status: '正取', createdAt: '2026-12-18 22:20:00' },
-          { signupId: 'S-6', raidId: 'R-002', userId: 'U-guest4', ign: '冰雷控場師', job: '魔導士（冰雷）', level: 102, role: '控場', hasEye: '否', needHelm: '是', note: '可清小怪', partyNo: '1', status: '正取', createdAt: '2026-12-18 22:45:00' }
+          { signupId: 'S-1', raidId: 'R-001', userId: 'U-demo001', ign: '火焰龍騎士', job: '龍騎士（火）', level: 115, guild: '烈焰同盟', role: '聖火(火)', hasEye: '是', needHelm: '否', note: '準時開場', partyNo: '1', status: '正取', createdAt: '2026-12-18 20:01:00' },
+          { signupId: 'S-2', raidId: 'R-001', userId: 'U-guest1', ign: '暗殺爆擊王', job: '暗殺者', level: 112, guild: '暗影夜行', role: '主力輸出', hasEye: '否', needHelm: '否', note: '雙飛斬輸出', partyNo: '1', status: '正取', createdAt: '2026-12-18 20:10:00' },
+          { signupId: 'S-3', raidId: 'R-001', userId: 'U-guest2', ign: '暴風遊俠', job: '遊俠', level: 106, guild: '烈焰同盟', role: '主力輸出', hasEye: '是', needHelm: '否', note: '帶箭矢滿包', partyNo: '1', status: '正取', createdAt: '2026-12-18 20:14:00' },
+          { signupId: 'S-4', raidId: 'R-001', userId: 'U-guest3', ign: '小刀慢慢丟', job: '神偷', level: 92, guild: '新手冒險團', role: '撿炎盔', hasEye: '否', needHelm: '是', note: '第一次撿盔', partyNo: '2', status: '正取', createdAt: '2026-12-18 20:30:00' },
+          { signupId: 'S-5', raidId: 'R-002', userId: 'U-admin01', ign: '系統管理員', job: '龍騎士（火）', level: 120, guild: '炎魔指揮部', role: '聖火(火)', hasEye: '是', needHelm: '否', note: '教學指揮', partyNo: '1', status: '正取', createdAt: '2026-12-18 22:20:00' },
+          { signupId: 'S-6', raidId: 'R-002', userId: 'U-guest4', ign: '冰雷控場師', job: '魔導士（冰雷）', level: 102, guild: '冰霜結社', role: '控場', hasEye: '否', needHelm: '是', note: '可清小怪', partyNo: '1', status: '正取', createdAt: '2026-12-18 22:45:00' }
         ],
         loot: [
-          { lootId: 'L-101', raidId: 'R-001', raidTitle: '週六晚間炎魔速刷團（缺 1 祭司 1 撿盔）', itemName: '炎魔頭盔（力15/敏15/智15/幸15）', category: '炎魔頭盔', winnerIgn: '小刀慢慢丟', currency: '台幣', price: 1200, splitCount: 4, perPerson: 300, status: '已售出', note: '已結清', createdByUserId: 'U-demo001', createdAt: '2026-12-18 23:10:00' },
-          { lootId: 'L-102', raidId: 'R-001', raidTitle: '週六晚間炎魔速刷團（缺 1 祭司 1 撿盔）', itemName: '日之鏢', category: '武器/防具', winnerIgn: '暗殺爆擊王', currency: '楓幣', price: 12000000, splitCount: 4, perPerson: 3000000, status: '已售出', note: '已轉帳結清', createdByUserId: 'U-demo001', createdAt: '2026-12-18 23:25:00' },
-          { lootId: 'L-103', raidId: 'R-001', raidTitle: '週六晚間炎魔速刷團（缺 1 祭司 1 撿盔）', itemName: '手套攻擊卷軸 60%', category: '卷軸', winnerIgn: '', currency: '楓幣', price: 8000000, splitCount: 4, perPerson: 2000000, status: '未售出', note: '拍賣場上架中', createdByUserId: 'U-demo001', createdAt: '2026-12-18 23:32:00' },
-          { lootId: 'L-104', raidId: 'R-002', raidTitle: '新手友善教學炎團（歡迎無炎來撿盔）', itemName: '披風力量卷軸 60%', category: '卷軸', winnerIgn: '', currency: '台幣', price: 600, splitCount: 2, perPerson: 300, status: '未售出', note: '待詢問買家', createdByUserId: 'U-admin01', createdAt: '2026-12-18 23:40:00' }
+          { lootId: 'L-101', raidId: 'R-001', raidTitle: '週六晚間炎魔速刷團（缺 1 祭司 1 撿盔）', itemName: '炎魔頭盔（力15/敏15/智15/幸15）', category: '炎魔頭盔', winnerIgn: '小刀慢慢丟', currency: '台幣', price: 1200, splitCount: 4, perPerson: 300, status: '已售出', claimedBy: ['火焰龍騎士', '暗殺爆擊王'], note: '已結清', createdByUserId: 'U-demo001', createdAt: '2026-12-18 23:10:00' },
+          { lootId: 'L-102', raidId: 'R-001', raidTitle: '週六晚間炎魔速刷團（缺 1 祭司 1 撿盔）', itemName: '日之鏢', category: '武器/防具', winnerIgn: '暗殺爆擊王', currency: '楓幣', price: 12000000, splitCount: 4, perPerson: 3000000, status: '已售出', claimedBy: ['火焰龍騎士'], note: '已轉帳結清', createdByUserId: 'U-demo001', createdAt: '2026-12-18 23:25:00' },
+          { lootId: 'L-103', raidId: 'R-001', raidTitle: '週六晚間炎魔速刷團（缺 1 祭司 1 撿盔）', itemName: '手套攻擊卷軸 60%', category: '卷軸', winnerIgn: '', currency: '楓幣', price: 8000000, splitCount: 4, perPerson: 2000000, status: '未售出', claimedBy: [], note: '拍賣場上架中', createdByUserId: 'U-demo001', createdAt: '2026-12-18 23:32:00' },
+          { lootId: 'L-104', raidId: 'R-002', raidTitle: '新手友善教學炎團（歡迎無炎來撿盔）', itemName: '披風力量卷軸 60%', category: '卷軸', winnerIgn: '', currency: '台幣', price: 600, splitCount: 2, perPerson: 300, status: '未售出', claimedBy: [], note: '待詢問買家', createdByUserId: 'U-admin01', createdAt: '2026-12-18 23:40:00' }
         ]
       };
     }
@@ -519,10 +519,10 @@ const HEADERS = {
           if (f.charId) {
             const target = myChars.find(c => c.charId === f.charId);
             if (!target) return { ok: false, error: '找不到此角色' };
-            target.ign = ign; target.job = f.job; target.level = level; target.note = String(f.note || '').trim();
+            target.ign = ign; target.job = f.job; target.level = level; target.guild = String(f.guild || '').trim(); target.note = String(f.note || '').trim();
           } else {
             if (myChars.length >= MAX_CHARS) return { ok: false, error: `每個帳號最多只能建立 ${MAX_CHARS} 支角色` };
-            db.characters.push({ charId: 'C-' + Math.random().toString(36).slice(2, 9), userId: user.userId, ign, job: f.job, level, note: String(f.note || '').trim() });
+            db.characters.push({ charId: 'C-' + Math.random().toString(36).slice(2, 9), userId: user.userId, ign, job: f.job, level, guild: String(f.guild || '').trim(), note: String(f.note || '').trim() });
           }
           saveDemoDB(db);
           return { ok: true, characters: db.characters.filter(c => c.userId === user.userId) };
@@ -567,7 +567,7 @@ const HEADERS = {
           db.signups.push({
             signupId: 'S-' + Math.random().toString(36).slice(2, 8), raidId: f.raidId, userId: user.userId,
             ign: String(f.ign || user.username).trim(), job: f.job || JOBS[0], level: Math.min(MAX_LEVEL, Math.max(1, Number(f.level) || 1)),
-            role: f.role || '主力輸出', hasEye: f.hasEye || '否', needHelm: f.needHelm || '否', note: String(f.note || '').trim(),
+            guild: String(f.guild || '').trim(), role: f.role || '主力輸出', hasEye: f.hasEye || '否', needHelm: f.needHelm || '否', note: String(f.note || '').trim(),
             partyNo: '', status, createdAt: nowStr()
           });
           if (status === '正取' && mainCount + 1 >= Number(raid.maxMembers)) raid.status = '已額滿';
@@ -629,7 +629,7 @@ const HEADERS = {
             lootId: 'L-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
             raidId: raid.raidId, raidTitle: raid.title, itemName, category: f.category || '其他',
             winnerIgn: String(f.winnerIgn || '').trim(), currency, price, splitCount,
-            perPerson: Math.floor(price / splitCount), status,
+            perPerson: Math.floor(price / splitCount), status, claimedBy: [],
             note: String(f.note || '').trim(), createdByUserId: user.userId, createdAt: nowStr()
           });
           saveDemoDB(db);
@@ -655,6 +655,36 @@ const HEADERS = {
           db.loot = db.loot.filter(l => l.lootId !== lootId); saveDemoDB(db);
           return { ok: true, data: this.localExec('getDashboardData', []) };
         }
+        if (fnName === 'toggleLootClaim') {
+          const [token, lootId, ign] = args, user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入後再操作' };
+          const target = db.loot.find(l => l.lootId === lootId);
+          if (!target) return { ok: false, error: '找不到此寶物紀錄' };
+          const raid = db.raids.find(r => r.raidId === target.raidId);
+          const isManager = (raid && raid.hostUserId === user.userId) || user.role === 'admin';
+          const isSelf = db.signups.some(s => s.raidId === target.raidId && s.userId === user.userId && s.ign === ign && s.status !== '已取消');
+          if (!isManager && !isSelf) return { ok: false, error: '僅團長、管理員或該角色本人可更新領收狀態' };
+          if (!Array.isArray(target.claimedBy)) target.claimedBy = [];
+          const i = target.claimedBy.indexOf(ign);
+          if (i >= 0) target.claimedBy.splice(i, 1); else target.claimedBy.push(ign);
+          saveDemoDB(db);
+          return { ok: true, data: this.localExec('getDashboardData', []) };
+        }
+        if (fnName === 'markAllClaimsForMember') {
+          const [token, raidId, ign, markClaimed] = args, user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入後再操作' };
+          const raid = db.raids.find(r => r.raidId === raidId);
+          if (!raid || (raid.hostUserId !== user.userId && user.role !== 'admin')) return { ok: false, error: '僅該團團長或管理員可批次標記領收' };
+          db.loot.forEach(l => {
+            if (l.raidId !== raidId || l.status !== '已售出') return;
+            if (!Array.isArray(l.claimedBy)) l.claimedBy = [];
+            const i = l.claimedBy.indexOf(ign);
+            if (markClaimed && i < 0) l.claimedBy.push(ign);
+            if (!markClaimed && i >= 0) l.claimedBy.splice(i, 1);
+          });
+          saveDemoDB(db);
+          return { ok: true, data: this.localExec('getDashboardData', []) };
+        }
         return { ok: false, error: 'Unknown API' };
       }
     };
@@ -672,7 +702,7 @@ const HEADERS = {
       loot: [],
       avatarMap: {},
       activeRaidId: null,
-      detailSubTab: 'roster',
+      detailSubTab: 'signup',
       editingCharId: null,
       search: '',
       dateFilter: '',
@@ -810,7 +840,7 @@ const HEADERS = {
       lucide.createIcons();
     }
 
-    function openRaidPage(raidId, subTab = 'roster') { state.activeRaidId = raidId; state.detailSubTab = subTab; switchTab('raid-detail'); }
+    function openRaidPage(raidId, subTab = 'signup') { state.activeRaidId = raidId; state.detailSubTab = subTab; switchTab('raid-detail'); }
 
     // =========================================================================
     // Lobby
@@ -911,7 +941,7 @@ const HEADERS = {
       const wait = list.filter(s => s.status === '候補');
       const canManage = isAdmin() || (state.user && state.user.userId === r.hostUserId);
       const mySignup = state.user ? list.find(s => s.userId === state.user.userId) : null;
-      const defaultChar = state.characters[0] || { ign: state.user ? state.user.username : '', job: JOBS[0], level: 100 };
+      const defaultChar = state.characters[0] || { ign: state.user ? state.user.username : '', job: JOBS[0], level: 100, guild: '' };
       const pct = Math.min(100, Math.round((main.length / Math.max(1, r.maxMembers)) * 100));
 
       // Build party buckets (1..5 + unassigned)
@@ -944,7 +974,15 @@ const HEADERS = {
           ${canManage ? `<td class="px-3.5 py-2.5 text-right"><button data-del-loot="${escapeHtml(l.lootId)}" class="text-red-400 hover:text-red-300 text-xs">刪除</button></td>` : ''}
         </tr>
       `).join('') : `<tr><td colspan="${canManage ? 8 : 7}" class="px-3.5 py-6 text-center text-stone-500 text-xs">目前無紀錄</td></tr>`;
-      const isLootSubTab = state.detailSubTab === 'loot';
+      const activeSubTab = ['signup', 'party', 'loot', 'claim'].includes(state.detailSubTab) ? state.detailSubTab : 'signup';
+      const totalClaimSlots = soldLoot.length * main.length;
+      const doneClaimSlots = soldLoot.reduce((sum, l) => {
+        const cb = Array.isArray(l.claimedBy) ? l.claimedBy : [];
+        return sum + main.filter(m => cb.includes(m.ign)).length;
+      }, 0);
+      const claimPct = totalClaimSlots > 0 ? Math.round((doneClaimSlots / totalClaimSlots) * 100) : 0;
+      const memberPerMeso = soldLoot.filter(l => (l.currency || '楓幣') === '楓幣').reduce((s, l) => s + Number(l.perPerson || 0), 0);
+      const memberPerTwd = soldLoot.filter(l => l.currency === '台幣').reduce((s, l) => s + Number(l.perPerson || 0), 0);
 
       const roleSummary = ROLES.map(role => {
         const c = main.filter(s => s.role === role.id).length;
@@ -962,9 +1000,7 @@ const HEADERS = {
                 ${['招募中', '已額滿', '已開打', '已結束', '已取消'].map(st => `<option value="${st}" ${r.status === st ? 'selected' : ''}>狀態：${st}</option>`).join('')}
               </select>
             ` : ''}
-            <button id="goRaidLootBtn" class="px-3.5 py-2 rounded-xl ${isLootSubTab ? 'ember-btn text-white' : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30'} text-xs flex items-center gap-1.5 font-semibold">
-              <i data-lucide="${isLootSubTab ? 'users' : 'gem'}" class="w-3.5 h-3.5"></i>${isLootSubTab ? '切回名單與分隊' : `本團寶物分配（${raidLoot.length}）`}
-            </button>
+
             <button id="exportRosterBtn" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-xs text-amber-200 border border-stone-700 flex items-center gap-1.5 font-semibold">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>複製 Discord 名單
             </button>
@@ -1001,179 +1037,247 @@ const HEADERS = {
           </div>
         </div>
 
-        <!-- Internal Sub-Tabs inside Raid Page -->
-        <div class="flex items-center gap-1.5 bg-stone-900/80 p-1 rounded-xl border border-stone-800 w-fit">
-          <button id="subTabRoster" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${!isLootSubTab ? 'bg-amber-500/20 text-amber-200 border border-amber-500/30' : 'text-stone-400 hover:text-stone-200'}">
-            <i data-lucide="users" class="w-4 h-4"></i>名單與分隊（${main.length}）
+        <!-- Internal Sub-Tabs inside Raid Page (報名 / 小隊編組 / 掉寶結算 / 寶物領收) -->
+        <div class="flex flex-wrap items-center gap-1.5 bg-stone-900/80 p-1 rounded-xl border border-stone-800 w-fit">
+          <button data-subtab="signup" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${activeSubTab === 'signup' ? 'bg-amber-500/20 text-amber-200 border border-amber-500/30' : 'text-stone-400 hover:text-stone-200'}">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>報名（${main.length}）
           </button>
-          <button id="subTabLoot" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${isLootSubTab ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/30' : 'text-stone-400 hover:text-stone-200'}">
-            <i data-lucide="gem" class="w-4 h-4"></i>寶物分配（${raidLoot.length}）
+          <button data-subtab="party" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${activeSubTab === 'party' ? 'bg-sky-500/20 text-sky-200 border border-sky-500/30' : 'text-stone-400 hover:text-stone-200'}">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>小隊編組
+          </button>
+          <button data-subtab="loot" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${activeSubTab === 'loot' ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/30' : 'text-stone-400 hover:text-stone-200'}">
+            <i data-lucide="gem" class="w-4 h-4"></i>掉寶結算（${raidLoot.length}）
+          </button>
+          <button data-subtab="claim" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${activeSubTab === 'claim' ? 'bg-violet-500/20 text-violet-200 border border-violet-500/30' : 'text-stone-400 hover:text-stone-200'}">
+            <i data-lucide="package-check" class="w-4 h-4"></i>寶物領收（${doneClaimSlots}/${totalClaimSlots}）
           </button>
         </div>
 
-        <div class="${isLootSubTab ? 'hidden' : 'space-y-5'}">
-        <!-- Party Grouping Section (小隊編組) -->
-        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold text-amber-100 flex items-center gap-2">
-                <i data-lucide="layout-grid" class="w-5 h-5 text-amber-400"></i>
-                遠征隊小隊編組（每隊上限 6 人）
-              </h2>
-              <p class="text-xs text-stone-400 mt-0.5">${canManage ? '團長可直接於下方名單調整每位成員的隊伍，或點選「一鍵自動分隊」均衡分配聖火與祭司。' : '目前顯示團長編組好的各小隊配置。'}</p>
+        <div class="${activeSubTab === 'signup' ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start' : 'hidden'}">
+          <!-- Left Column: Sign-up Panel (左下報名區) -->
+          <div class="lg:col-span-4 space-y-5 order-2 lg:order-1 lg:sticky lg:top-20">
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              ${!state.user ? `
+                <div class="space-y-3">
+                  <h2 class="text-base font-bold text-amber-200 flex items-center gap-2">
+                    <i data-lucide="log-in" class="w-4 h-4 text-amber-400"></i>我要報名本場遠征團
+                  </h2>
+                  <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">登入帳號即可選擇已建立的角色快速報名本場炎魔遠征團。</p>
+                  <button id="detailLoginBtn" class="w-full ember-btn px-5 py-2.5 rounded-xl text-white text-sm font-bold">登入 / 註冊報名</button>
+                </div>
+              ` : mySignup ? `
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-base font-bold text-amber-200">我的報名狀態</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${mySignup.status === '正取' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(mySignup.status)}</span>
+                  </div>
+                  <div class="bg-stone-900/80 border border-stone-800 rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5 text-stone-300">
+                    <div>角色：<strong class="text-amber-200">${escapeHtml(mySignup.ign)}</strong></div>
+                    <div>職業 / 等級：${escapeHtml(mySignup.job)} Lv.${mySignup.level}</div>
+                    <div>公會：${mySignup.guild ? `<span class="text-sky-300">${escapeHtml(mySignup.guild)}</span>` : '<span class="text-stone-500">未填寫</span>'}</div>
+                    <div>職責：${escapeHtml(mySignup.role)}${mySignup.partyNo ? `・<strong class="text-amber-300">第 ${escapeHtml(mySignup.partyNo)} 小隊</strong>` : ''}</div>
+                    <div>火眼：<span class="${mySignup.hasEye === '是' ? 'text-red-300 font-semibold' : 'text-stone-400'}">${escapeHtml(mySignup.hasEye || '否')}</span> ｜ 炎盔：${escapeHtml(mySignup.needHelm || '否')}</div>
+                  </div>
+                  <button data-cancel-signup="${escapeHtml(mySignup.signupId)}" class="w-full px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-semibold">取消我的報名</button>
+                </div>
+              ` : (r.status === '招募中' || r.status === '已額滿') ? `
+                <form id="signupForm" class="space-y-3.5">
+                  <div>
+                    <h2 class="text-base font-bold text-amber-200 flex items-center gap-2">
+                      <i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>${main.length < r.maxMembers ? '我要報名本場遠征團' : '正取已滿，送出後排入候補'}
+                    </h2>
+                    ${state.characters.length ? `
+                      <div class="mt-2.5">
+                        <label class="block text-xs text-stone-400 mb-1">選擇我的角色快速帶入</label>
+                        <select id="pickCharSelect" class="w-full bg-stone-950 border border-amber-500/35 rounded-xl px-3 py-2 text-xs sm:text-sm text-amber-200 outline-none">
+                          ${state.characters.map((c, i) => `<option value="${i}">${escapeHtml(c.ign)} (${escapeHtml(c.job)} Lv.${c.level}${c.guild ? `・${escapeHtml(c.guild)}` : ''})</option>`).join('')}
+                        </select>
+                      </div>
+                    ` : `<button type="button" id="goCreateCharBtn" class="mt-2 text-xs text-sky-300 hover:underline">前往「個人資料」建立角色（最多 3 支）→</button>`}
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="col-span-2"><label class="block text-xs text-stone-400 mb-1">報名角色 ID</label><input id="suIgn" name="ign" required value="${escapeHtml(defaultChar.ign)}" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                    <div><label class="block text-xs text-stone-400 mb-1">職業（三轉）</label><select id="suJob" name="job" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs sm:text-sm outline-none">${JOBS.map(j => `<option value="${escapeHtml(j)}" ${j === defaultChar.job ? 'selected' : ''}>${escapeHtml(j)}</option>`).join('')}</select></div>
+                    <div><label class="block text-xs text-stone-400 mb-1">等級（1～120）</label><input id="suLevel" name="level" type="number" min="1" max="120" required value="${Math.min(120, defaultChar.level)}" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                    <div class="col-span-2"><label class="block text-xs text-stone-400 mb-1">公會名稱（選填）</label><input id="suGuild" name="guild" value="${escapeHtml(defaultChar.guild || '')}" placeholder="例：烈焰同盟" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                    <div class="col-span-2"><label class="block text-xs text-stone-400 mb-1">擔任職責</label><select name="role" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none">${ROLES.map(rl => `<option value="${rl.id}">${rl.id}</option>`).join('')}</select></div>
+                    <div><label class="block text-xs text-red-300 font-medium mb-1">已配備火焰之眼？</label><select name="hasEye" class="w-full bg-stone-950 border border-red-500/40 focus:border-red-400 rounded-xl px-2.5 py-2 text-xs sm:text-sm outline-none"><option value="否">否（未配備）</option><option value="是">是（已備火眼）</option></select></div>
+                    <div><label class="block text-xs text-stone-400 mb-1">需要炎魔頭盔？</label><select name="needHelm" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-2.5 py-2 text-xs sm:text-sm outline-none"><option value="否">否</option><option value="是">是（需求炎盔）</option></select></div>
+                    <div class="col-span-2"><label class="block text-xs text-stone-400 mb-1">備註（選填）</label><input name="note" placeholder="例：晚到 / 血量" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                  </div>
+                  <button type="submit" class="w-full ember-btn py-2.5 px-4 rounded-xl text-white text-sm font-bold">${main.length < r.maxMembers ? '確認報名' : '加入候補'}</button>
+                </form>
+              ` : `<p class="text-sm text-stone-400">此遠征團目前狀態為「${escapeHtml(r.status)}」，已關閉報名。</p>`}
             </div>
-            ${canManage && main.length ? `
-              <div class="flex items-center gap-2">
-                <button id="autoPartyBtn" class="px-3.5 py-2 rounded-xl ember-btn text-white text-xs font-bold flex items-center gap-1.5">
-                  <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>一鍵自動分隊
-                </button>
-                <button id="clearPartyBtn" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700 text-xs font-medium">清空分隊</button>
-              </div>
-            ` : ''}
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            ${(activeParties.length ? activeParties : ['1']).map(p => `
-              <div class="bg-stone-900/80 border border-amber-500/20 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-amber-300 text-xs">第 ${p} 小隊</span>
-                  <span class="text-[11px] ${parties[p].length > 6 ? 'text-red-400 font-bold' : 'text-stone-400'}">${parties[p].length} / 6 人</span>
+          <!-- Right Column: Registered Roster (右側已報名名單) -->
+          <div class="lg:col-span-8 space-y-5 order-1 lg:order-2">
+            <!-- Roster Table -->
+            <div class="glass-card rounded-2xl p-5 space-y-5">
+              <div>
+                <h3 class="text-base font-bold text-stone-100 mb-3">已報名正取名單（${main.length} / ${r.maxMembers}）</h3>
+                <div class="overflow-x-auto border border-stone-800 rounded-xl">
+                  <table class="w-full text-xs sm:text-sm text-left">
+                    <thead class="bg-stone-900 text-stone-400 text-xs">
+                      <tr>
+                        <th class="px-3 py-2.5">#</th>
+                        <th class="px-3 py-2.5">角色 / 公會</th>
+                        <th class="px-3 py-2.5">職業 / 等級</th>
+                        <th class="px-3 py-2.5">職責</th>
+                        <th class="px-3 py-2.5">分隊</th>
+                        <th class="px-3 py-2.5">火眼 / 炎盔</th>
+                        <th class="px-3 py-2.5">備註</th>
+                        ${canManage ? '<th class="px-3 py-2.5 text-right">管理</th>' : ''}
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-800/80">
+                      ${main.length ? main.map((s, idx) => `
+                        <tr class="hover:bg-stone-800/40">
+                          <td class="px-3 py-2.5 text-stone-500 font-mono">${idx + 1}</td>
+                          <td class="px-3 py-2.5">
+                            <div class="flex items-center gap-2">
+                              ${avatarHtml(state.avatarMap[s.userId] || (state.user && state.user.userId === s.userId ? state.user.avatar : ''), s.ign, 'w-7 h-7 text-[11px]')}
+                              <div class="min-w-0">
+                                <div class="font-semibold text-amber-100 truncate">${escapeHtml(s.ign)}</div>
+                                ${s.guild ? `<div class="text-[11px] text-sky-400/90 truncate">${escapeHtml(s.guild)}</div>` : ''}
+                              </div>
+                            </div>
+                          </td>
+                          <td class="px-3 py-2.5 text-stone-300">${escapeHtml(s.job)} <span class="text-stone-500">Lv.${s.level}</span></td>
+                          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded border text-xs ${(ROLES.find(x => x.id === s.role) || ROLES[0]).color}">${escapeHtml(s.role)}</span></td>
+                          <td class="px-3 py-2.5">
+                            ${canManage ? `
+                              <select data-party-select="${escapeHtml(s.signupId)}" class="bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-lg px-2 py-1 text-xs text-amber-200 outline-none">
+                                <option value="" ${!s.partyNo ? 'selected' : ''}>未分隊</option>
+                                ${PARTY_LIST.map(p => `<option value="${p}" ${String(s.partyNo) === p ? 'selected' : ''}>第 ${p} 隊</option>`).join('')}
+                              </select>
+                            ` : (s.partyNo ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25 text-xs">第 ${escapeHtml(s.partyNo)} 隊</span>` : '<span class="text-stone-600 text-xs">未分隊</span>')}
+                          </td>
+                          <td class="px-3 py-2.5 space-x-1">${s.hasEye === '是' ? '<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 text-[11px]">火眼</span>' : ''}${s.needHelm === '是' ? '<span class="px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 text-[11px]">求盔</span>' : ''}${s.hasEye !== '是' && s.needHelm !== '是' ? '<span class="text-stone-600">—</span>' : ''}</td>
+                          <td class="px-3 py-2.5 text-stone-400 text-xs">${escapeHtml(s.note || '—')}</td>
+                          ${canManage ? `<td class="px-3 py-2.5 text-right"><button data-cancel-signup="${escapeHtml(s.signupId)}" class="text-red-400 hover:text-red-300 text-xs font-medium">移除</button></td>` : ''}
+                        </tr>
+                      `).join('') : `<tr><td colspan="${canManage ? 8 : 7}" class="px-3.5 py-8 text-center text-stone-500">目前尚無正取團員</td></tr>`}
+                    </tbody>
+                  </table>
                 </div>
-                ${parties[p].length ? `
-                  <div class="space-y-1.5">
-                    ${parties[p].map(m => `
-                      <div class="flex items-center justify-between gap-2 text-xs bg-stone-950/70 rounded-lg px-2.5 py-1.5 border border-stone-800">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                          ${avatarHtml(state.avatarMap[m.userId] || (state.user && state.user.userId === m.userId ? state.user.avatar : ''), m.ign, 'w-5 h-5 text-[9px]')}
-                          <span class="font-semibold text-stone-100 truncate">${escapeHtml(m.ign)}</span>
-                          <span class="text-stone-500 shrink-0">${m.level}</span>
-                        </div>
-                        <span class="px-1.5 py-0.5 rounded border text-[10px] shrink-0 ${(ROLES.find(x => x.id === m.role) || ROLES[0]).color}">${escapeHtml(m.role.split('(')[0])}</span>
+              </div>
+
+              ${wait.length ? `
+                <div>
+                  <h3 class="text-sm font-bold text-amber-300 mb-2.5">候補名單（${wait.length}，正取取消時將自動遞補）</h3>
+                  <div class="space-y-2">
+                    ${wait.map((s, idx) => `
+                      <div class="flex items-center justify-between bg-stone-900/70 border border-stone-800 rounded-xl px-4 py-2.5 text-xs sm:text-sm">
+                        <div class="flex flex-wrap items-center gap-2.5"><span class="text-amber-400 font-mono text-xs">候補 #${idx + 1}</span>${avatarHtml(state.avatarMap[s.userId] || '', s.ign, 'w-6 h-6 text-[10px]')}<span class="font-semibold text-stone-100">${escapeHtml(s.ign)}</span>${s.guild ? `<span class="text-[11px] text-sky-400/90">&lt;${escapeHtml(s.guild)}&gt;</span>` : ''}<span class="text-stone-400 text-xs">${escapeHtml(s.job)} Lv.${s.level} · ${escapeHtml(s.role)}</span></div>
+                        ${(canManage || (state.user && state.user.userId === s.userId)) ? `<button data-cancel-signup="${escapeHtml(s.signupId)}" class="text-red-400 hover:text-red-300 text-xs">取消</button>` : ''}
                       </div>
                     `).join('')}
                   </div>
-                ` : '<p class="text-[11px] text-stone-500 py-2">尚未指派隊員</p>'}
-              </div>
-            `).join('')}
-            ${unassigned.length ? `
-              <div class="bg-stone-900/50 border border-dashed border-stone-700 rounded-xl p-3.5 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-stone-400 text-xs">未分隊</span>
-                  <span class="text-[11px] text-stone-500">${unassigned.length} 人</span>
                 </div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${unassigned.map(m => `<span class="px-2 py-1 rounded-lg bg-stone-800 text-stone-300 text-[11px]">${escapeHtml(m.ign)}</span>`).join('')}
-                </div>
-              </div>
-            ` : ''}
+              ` : ''}
+            </div>
           </div>
         </div>
 
-        <!-- Sign-up Panel -->
-        <div class="glass-card rounded-2xl p-5 sm:p-6">
-          ${!state.user ? `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="text-sm text-stone-200">登入帳號即可選擇已建立的角色快速報名本場炎魔遠征團。</div>
-              <button id="detailLoginBtn" class="ember-btn px-5 py-2.5 rounded-xl text-white text-sm font-bold shrink-0">登入 / 註冊報名</button>
+        <!-- Dedicated Party Grouping Tab (小隊編組) -->
+        <div class="${activeSubTab === 'party' ? 'space-y-5' : 'hidden'}">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-amber-100 flex items-center gap-2">
+                  <i data-lucide="layout-grid" class="w-5 h-5 text-sky-400"></i>
+                  遠征隊小隊編組（每隊上限 6 人）
+                </h2>
+                <p class="text-xs text-stone-400 mt-0.5">${canManage ? '團長可直接於下方指派表調整每位成員的隊伍，或點選「一鍵自動分隊」均衡分配聖火與祭司。' : '目前顯示團長編組好的各小隊配置。'}</p>
+              </div>
+              ${canManage && main.length ? `
+                <div class="flex items-center gap-2">
+                  <button id="autoPartyBtn" class="px-3.5 py-2 rounded-xl ember-btn text-white text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>一鍵自動分隊
+                  </button>
+                  <button id="clearPartyBtn" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 border border-stone-700 text-xs font-medium">清空分隊</button>
+                </div>
+              ` : ''}
             </div>
-          ` : mySignup ? `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="text-sm flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${mySignup.status === '正取' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(mySignup.status)}</span>
-                <span>你已使用角色 <strong class="text-amber-200">${escapeHtml(mySignup.ign)}</strong>（${escapeHtml(mySignup.job)} Lv.${mySignup.level}・${escapeHtml(mySignup.role)}）完成報名${mySignup.partyNo ? `・<strong class="text-amber-300">第 ${escapeHtml(mySignup.partyNo)} 小隊</strong>` : ''}。</span>
-              </div>
-              <button data-cancel-signup="${escapeHtml(mySignup.signupId)}" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-semibold shrink-0">取消我的報名</button>
-            </div>
-          ` : (r.status === '招募中' || r.status === '已額滿') ? `
-            <form id="signupForm" class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-base font-bold text-amber-200">${main.length < r.maxMembers ? '我要報名本場遠征團' : '正取已滿，送出後將排入候補名單'}</h2>
-                ${state.characters.length ? `
-                  <div class="flex items-center gap-2 text-xs">
-                    <span class="text-stone-400">選擇我的角色：</span>
-                    <select id="pickCharSelect" class="bg-stone-950 border border-amber-500/35 rounded-lg px-2.5 py-1.5 text-amber-200 outline-none">
-                      ${state.characters.map((c, i) => `<option value="${i}">${escapeHtml(c.ign)} (${escapeHtml(c.job)} Lv.${c.level})</option>`).join('')}
-                    </select>
-                  </div>
-                ` : `<button type="button" id="goCreateCharBtn" class="text-xs text-sky-300 hover:underline">前往「個人資料」建立角色（最多 3 支）→</button>`}
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div><label class="block text-xs text-stone-400 mb-1">報名角色 ID</label><input id="suIgn" name="ign" required value="${escapeHtml(defaultChar.ign)}" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
-                <div><label class="block text-xs text-stone-400 mb-1">職業（三轉）</label><select id="suJob" name="job" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none">${JOBS.map(j => `<option value="${escapeHtml(j)}" ${j === defaultChar.job ? 'selected' : ''}>${escapeHtml(j)}</option>`).join('')}</select></div>
-                <div><label class="block text-xs text-stone-400 mb-1">等級（1～120）</label><input id="suLevel" name="level" type="number" min="1" max="120" required value="${Math.min(120, defaultChar.level)}" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
-                <div><label class="block text-xs text-stone-400 mb-1">擔任職責</label><select name="role" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none">${ROLES.map(rl => `<option value="${rl.id}">${rl.id}</option>`).join('')}</select></div>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
-                <div><label class="block text-xs text-red-300 font-medium mb-1">已配備火焰之眼？</label><select name="hasEye" class="w-full bg-stone-950 border border-red-500/40 focus:border-red-400 rounded-xl px-3 py-2 text-sm outline-none"><option value="否">否（未配備）</option><option value="是">是（已配備火眼）</option></select></div>
-                <div><label class="block text-xs text-stone-400 mb-1">需要炎魔頭盔？</label><select name="needHelm" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none"><option value="否">否</option><option value="是">是（需求炎盔）</option></select></div>
-                <div><label class="block text-xs text-stone-400 mb-1">備註（選填）</label><input name="note" placeholder="例：晚到 / 血量" class="w-full bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
-                <button type="submit" class="ember-btn py-2.5 px-4 rounded-xl text-white text-sm font-bold">${main.length < r.maxMembers ? '確認報名' : '加入候補'}</button>
-              </div>
-            </form>
-          ` : `<p class="text-sm text-stone-400">此遠征團目前狀態為「${escapeHtml(r.status)}」，已關閉報名。</p>`}
-        </div>
 
-        <!-- Roster Table -->
-        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
-          <div>
-            <h3 class="text-base font-bold text-stone-100 mb-3">正取名單與分隊指派（${main.length} / ${r.maxMembers}）</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${(activeParties.length ? activeParties : ['1']).map(p => `
+                <div class="bg-stone-900/80 border border-sky-500/20 rounded-xl p-3.5 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sky-300 text-xs">第 ${p} 小隊</span>
+                    <span class="text-[11px] ${parties[p].length > 6 ? 'text-red-400 font-bold' : 'text-stone-400'}">${parties[p].length} / 6 人</span>
+                  </div>
+                  ${parties[p].length ? `
+                    <div class="space-y-1.5">
+                      ${parties[p].map(m => `
+                        <div class="flex items-center justify-between gap-2 text-xs bg-stone-950/70 rounded-lg px-2.5 py-1.5 border border-stone-800">
+                          <div class="flex items-center gap-1.5 min-w-0">
+                            ${avatarHtml(state.avatarMap[m.userId] || (state.user && state.user.userId === m.userId ? state.user.avatar : ''), m.ign, 'w-5 h-5 text-[9px]')}
+                            <span class="font-semibold text-stone-100 truncate">${escapeHtml(m.ign)}</span>
+                            ${m.guild ? `<span class="text-[10px] text-sky-400/90 shrink-0">&lt;${escapeHtml(m.guild)}&gt;</span>` : ''}
+                            <span class="text-stone-500 shrink-0">${m.level}</span>
+                          </div>
+                          <span class="px-1.5 py-0.5 rounded border text-[10px] shrink-0 ${(ROLES.find(x => x.id === m.role) || ROLES[0]).color}">${escapeHtml(m.role.split('(')[0])}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : '<p class="text-[11px] text-stone-500 py-2">尚未指派隊員</p>'}
+                </div>
+              `).join('')}
+              ${unassigned.length ? `
+                <div class="bg-stone-900/50 border border-dashed border-stone-700 rounded-xl p-3.5 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-stone-400 text-xs">未分隊</span>
+                    <span class="text-[11px] text-stone-500">${unassigned.length} 人</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${unassigned.map(m => `<span class="px-2 py-1 rounded-lg bg-stone-800 text-stone-300 text-[11px]">${escapeHtml(m.ign)}</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-base font-bold text-stone-100">團員隊伍指派（${main.length} 人）</h3>
             <div class="overflow-x-auto border border-stone-800 rounded-xl">
               <table class="w-full text-xs sm:text-sm text-left">
                 <thead class="bg-stone-900 text-stone-400 text-xs">
                   <tr>
                     <th class="px-3 py-2.5">#</th>
-                    <th class="px-3 py-2.5">角色</th>
+                    <th class="px-3 py-2.5">角色 / 公會</th>
                     <th class="px-3 py-2.5">職業 / 等級</th>
                     <th class="px-3 py-2.5">職責</th>
-                    <th class="px-3 py-2.5">分隊</th>
-                    <th class="px-3 py-2.5">火眼 / 炎盔</th>
-                    <th class="px-3 py-2.5">備註</th>
-                    ${canManage ? '<th class="px-3 py-2.5 text-right">管理</th>' : ''}
+                    <th class="px-3 py-2.5">目前隊伍</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-800/80">
                   ${main.length ? main.map((s, idx) => `
                     <tr class="hover:bg-stone-800/40">
                       <td class="px-3 py-2.5 text-stone-500 font-mono">${idx + 1}</td>
-                      <td class="px-3 py-2.5"><div class="flex items-center gap-2">${avatarHtml(state.avatarMap[s.userId] || (state.user && state.user.userId === s.userId ? state.user.avatar : ''), s.ign, 'w-7 h-7 text-[11px]')}<span class="font-semibold text-amber-100">${escapeHtml(s.ign)}</span></div></td>
+                      <td class="px-3 py-2.5"><div class="flex items-center gap-2">${avatarHtml(state.avatarMap[s.userId] || (state.user && state.user.userId === s.userId ? state.user.avatar : ''), s.ign, 'w-6 h-6 text-[10px]')}<span class="font-semibold text-amber-100">${escapeHtml(s.ign)}</span>${s.guild ? `<span class="text-[11px] text-sky-400/90">&lt;${escapeHtml(s.guild)}&gt;</span>` : ''}</div></td>
                       <td class="px-3 py-2.5 text-stone-300">${escapeHtml(s.job)} <span class="text-stone-500">Lv.${s.level}</span></td>
                       <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded border text-xs ${(ROLES.find(x => x.id === s.role) || ROLES[0]).color}">${escapeHtml(s.role)}</span></td>
                       <td class="px-3 py-2.5">
                         ${canManage ? `
-                          <select data-party-select="${escapeHtml(s.signupId)}" class="bg-stone-950 border border-stone-700 focus:border-amber-500 rounded-lg px-2 py-1 text-xs text-amber-200 outline-none">
+                          <select data-party-select="${escapeHtml(s.signupId)}" class="bg-stone-950 border border-stone-700 focus:border-sky-500 rounded-lg px-2 py-1 text-xs text-sky-200 outline-none">
                             <option value="" ${!s.partyNo ? 'selected' : ''}>未分隊</option>
                             ${PARTY_LIST.map(p => `<option value="${p}" ${String(s.partyNo) === p ? 'selected' : ''}>第 ${p} 隊</option>`).join('')}
                           </select>
-                        ` : (s.partyNo ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25 text-xs">第 ${escapeHtml(s.partyNo)} 隊</span>` : '<span class="text-stone-600 text-xs">未分隊</span>')}
+                        ` : (s.partyNo ? `<span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/25 text-xs">第 ${escapeHtml(s.partyNo)} 隊</span>` : '<span class="text-stone-600 text-xs">未分隊</span>')}
                       </td>
-                      <td class="px-3 py-2.5 space-x-1">${s.hasEye === '是' ? '<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 text-[11px]">火眼</span>' : ''}${s.needHelm === '是' ? '<span class="px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 text-[11px]">求盔</span>' : ''}${s.hasEye !== '是' && s.needHelm !== '是' ? '<span class="text-stone-600">—</span>' : ''}</td>
-                      <td class="px-3 py-2.5 text-stone-400 text-xs">${escapeHtml(s.note || '—')}</td>
-                      ${canManage ? `<td class="px-3 py-2.5 text-right"><button data-cancel-signup="${escapeHtml(s.signupId)}" class="text-red-400 hover:text-red-300 text-xs font-medium">移除</button></td>` : ''}
                     </tr>
-                  `).join('') : `<tr><td colspan="${canManage ? 8 : 7}" class="px-3.5 py-8 text-center text-stone-500">目前尚無正取團員</td></tr>`}
+                  `).join('') : `<tr><td colspan="5" class="px-3.5 py-8 text-center text-stone-500">目前尚無正取團員</td></tr>`}
                 </tbody>
               </table>
             </div>
           </div>
-
-          ${wait.length ? `
-            <div>
-              <h3 class="text-sm font-bold text-amber-300 mb-2.5">候補名單（${wait.length}，正取取消時將自動遞補）</h3>
-              <div class="space-y-2">
-                ${wait.map((s, idx) => `
-                  <div class="flex items-center justify-between bg-stone-900/70 border border-stone-800 rounded-xl px-4 py-2.5 text-xs sm:text-sm">
-                    <div class="flex flex-wrap items-center gap-2.5"><span class="text-amber-400 font-mono text-xs">候補 #${idx + 1}</span>${avatarHtml(state.avatarMap[s.userId] || '', s.ign, 'w-6 h-6 text-[10px]')}<span class="font-semibold text-stone-100">${escapeHtml(s.ign)}</span><span class="text-stone-400 text-xs">${escapeHtml(s.job)} Lv.${s.level} · ${escapeHtml(s.role)}</span></div>
-                    ${(canManage || (state.user && state.user.userId === s.userId)) ? `<button data-cancel-signup="${escapeHtml(s.signupId)}" class="text-red-400 hover:text-red-300 text-xs">取消</button>` : ''}
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
-        </div>
         </div>
 
-        <!-- Embedded Loot Distribution for this Raid -->
-        <div class="${isLootSubTab ? 'space-y-5' : 'hidden'}">
+        <!-- Embedded Loot Distribution for this Raid (掉寶結算) -->
+        <div class="${activeSubTab === 'loot' ? 'space-y-5' : 'hidden'}">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="glass-card rounded-2xl p-4"><div class="text-xs text-stone-400">未售出筆數</div><div class="text-2xl font-black text-amber-300 mt-0.5">${unsoldLoot.length}</div></div>
             <div class="glass-card rounded-2xl p-4"><div class="text-xs text-stone-400">已售出筆數</div><div class="text-2xl font-black text-emerald-300 mt-0.5">${soldLoot.length}</div></div>
@@ -1260,12 +1364,115 @@ const HEADERS = {
             </div>
           </div>
         </div>
+
+        <!-- Dedicated Loot Claim Tab (寶物領收) -->
+        <div class="${activeSubTab === 'claim' ? 'space-y-5' : 'hidden'}">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="glass-card rounded-2xl p-4"><div class="text-xs text-stone-400">待結算已售出</div><div class="text-2xl font-black text-violet-300 mt-0.5">${soldLoot.length} 件</div></div>
+            <div class="glass-card rounded-2xl p-4"><div class="text-xs text-stone-400">每人應領楓幣</div><div class="text-lg sm:text-xl font-black text-amber-200 mt-0.5">${fmtMeso(memberPerMeso)} 楓幣</div></div>
+            <div class="glass-card rounded-2xl p-4"><div class="text-xs text-stone-400">每人應領台幣</div><div class="text-lg sm:text-xl font-black text-sky-300 mt-0.5">NT$ ${fmtMeso(memberPerTwd)}</div></div>
+            <div class="glass-card rounded-2xl p-4">
+              <div class="text-xs text-stone-400">領收完成進度</div>
+              <div class="text-2xl font-black text-emerald-300 mt-0.5">${claimPct}%</div>
+              <div class="h-1.5 rounded-full bg-stone-800 overflow-hidden mt-1.5"><div class="h-full rounded-full bg-gradient-to-r from-violet-500 to-emerald-400" style="width:${claimPct}%"></div></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-stone-400">團長與管理員可切換任意團員領收狀態；登入團員可自行勾選「我已領收」。</p>
+            <button id="exportClaimBtn" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-violet-200 border border-stone-700 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="copy" class="w-3.5 h-3.5"></i>複製領收進度清單</button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3 border-violet-500/20">
+            <h3 class="text-base font-bold text-violet-200">團員領收總覽（${main.length} 人）</h3>
+            <div class="overflow-x-auto border border-stone-800 rounded-xl">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-stone-900 text-stone-400 text-xs">
+                  <tr>
+                    <th class="px-3.5 py-2.5">團員 / 公會</th>
+                    <th class="px-3.5 py-2.5 text-right">應領楓幣</th>
+                    <th class="px-3.5 py-2.5 text-right">應領台幣</th>
+                    <th class="px-3.5 py-2.5">領收進度</th>
+                    ${canManage ? '<th class="px-3.5 py-2.5 text-right">批次操作</th>' : ''}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-800/80">
+                  ${main.length ? main.map(m => {
+                    const cnt = soldLoot.filter(l => (Array.isArray(l.claimedBy) ? l.claimedBy : []).includes(m.ign)).length;
+                    const allDone = soldLoot.length > 0 && cnt === soldLoot.length;
+                    return `
+                      <tr class="hover:bg-stone-800/40">
+                        <td class="px-3.5 py-2.5"><div class="flex items-center gap-2">${avatarHtml(state.avatarMap[m.userId] || (state.user && state.user.userId === m.userId ? state.user.avatar : ''), m.ign, 'w-6 h-6 text-[10px]')}<span class="font-semibold text-stone-100">${escapeHtml(m.ign)}</span>${m.guild ? `<span class="text-[11px] text-sky-400/90">&lt;${escapeHtml(m.guild)}&gt;</span>` : ''}</div></td>
+                        <td class="px-3.5 py-2.5 text-right font-mono text-amber-200">${fmtMeso(memberPerMeso)} 楓幣</td>
+                        <td class="px-3.5 py-2.5 text-right font-mono text-sky-300">NT$ ${fmtMeso(memberPerTwd)}</td>
+                        <td class="px-3.5 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold border ${allDone ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30'}">${cnt} / ${soldLoot.length} ${allDone ? '已領齊' : '待領收'}</span></td>
+                        ${canManage ? `<td class="px-3.5 py-2.5 text-right">${soldLoot.length ? `<button data-mark-all-claim="${escapeHtml(m.ign)}" data-mark-val="${allDone ? '0' : '1'}" class="px-2.5 py-1 rounded-lg text-xs font-medium border ${allDone ? 'bg-stone-800 hover:bg-stone-700 text-stone-300 border-stone-700' : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'}">${allDone ? '重設未領' : '全部已領'}</button>` : '<span class="text-stone-600 text-xs">—</span>'}</td>` : ''}
+                      </tr>
+                    `;
+                  }).join('') : `<tr><td colspan="${canManage ? 5 : 4}" class="px-3.5 py-8 text-center text-stone-500">目前尚無正取團員</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-stone-100">逐件寶物領收確認</h3>
+            ${soldLoot.length ? soldLoot.map(l => {
+              const cb = Array.isArray(l.claimedBy) ? l.claimedBy : [];
+              return `
+                <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-bold text-amber-100 text-sm">${escapeHtml(l.itemName)}</span>
+                      ${curBadge(l.currency)}
+                      <span class="text-xs text-emerald-300 font-mono">每人 ${fmtMoney(l.perPerson, l.currency)}</span>
+                    </div>
+                    <span class="text-xs text-stone-400">已領收 ${main.filter(m => cb.includes(m.ign)).length} / ${main.length} 人</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${main.length ? main.map(m => {
+                      const claimed = cb.includes(m.ign);
+                      const canToggle = canManage || (state.user && state.user.userId === m.userId);
+                      return `<button type="button" ${canToggle ? `data-toggle-claim="${escapeHtml(l.lootId)}" data-claim-ign="${escapeHtml(m.ign)}"` : 'disabled'} class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors flex items-center gap-1.5 ${claimed ? 'bg-emerald-500/20 text-emerald-200 border-emerald-500/35' : 'bg-stone-900 text-stone-300 border-stone-700'} ${canToggle ? 'hover:border-amber-400 cursor-pointer' : 'opacity-75 cursor-default'}"><span>${claimed ? '✓' : '○'}</span><span>${escapeHtml(m.ign)}</span></button>`;
+                    }).join('') : '<span class="text-xs text-stone-500">尚無正取團員</span>'}
+                  </div>
+                </div>
+              `;
+            }).join('') : '<div class="glass-card rounded-2xl p-8 text-center text-sm text-stone-500">目前尚無「已售出」寶物，請先至「掉寶結算」將寶物設為已售出後進行領收確認。</div>'}
+          </div>
+        </div>
       `;
 
       document.getElementById('backToLobbyBtn').addEventListener('click', () => switchTab('lobby'));
-      document.getElementById('goRaidLootBtn').addEventListener('click', () => { state.detailSubTab = isLootSubTab ? 'roster' : 'loot'; renderRaidDetailPage(); lucide.createIcons(); });
-      document.getElementById('subTabRoster').addEventListener('click', () => { state.detailSubTab = 'roster'; renderRaidDetailPage(); lucide.createIcons(); });
-      document.getElementById('subTabLoot').addEventListener('click', () => { state.detailSubTab = 'loot'; renderRaidDetailPage(); lucide.createIcons(); });
+      box.querySelectorAll('[data-subtab]').forEach(btn => btn.addEventListener('click', () => {
+        state.detailSubTab = btn.dataset.subtab;
+        renderRaidDetailPage();
+        lucide.createIcons();
+      }));
+      box.querySelectorAll('[data-toggle-claim]').forEach(btn => btn.addEventListener('click', async () => {
+        const res = await api.call('toggleLootClaim', state.token, btn.dataset.toggleClaim, btn.dataset.claimIgn);
+        if (res.ok) { syncData(res.data); showToast('已更新領收狀態', 'success'); refreshAll(); }
+        else showToast(res.error || '更新失敗', 'error');
+      }));
+      box.querySelectorAll('[data-mark-all-claim]').forEach(btn => btn.addEventListener('click', async () => {
+        const markVal = btn.dataset.markVal === '1';
+        const res = await api.call('markAllClaimsForMember', state.token, r.raidId, btn.dataset.markAllClaim, markVal);
+        if (res.ok) { syncData(res.data); showToast(markVal ? '已將該團員全部設為已領收' : '已重設為未領收', 'success'); refreshAll(); }
+        else showToast(res.error || '更新失敗', 'error');
+      }));
+      const expClaimBtn = document.getElementById('exportClaimBtn');
+      if (expClaimBtn) expClaimBtn.addEventListener('click', () => {
+        const lines = [
+          `📦【${r.title}・寶物領收進度】`,
+          `每人應領：${fmtMeso(memberPerMeso)} 楓幣 ｜ NT$ ${fmtMeso(memberPerTwd)}`,
+          `完成度：${doneClaimSlots} / ${totalClaimSlots}（${claimPct}%）`,
+          ...main.map(m => {
+            const cnt = soldLoot.filter(l => (Array.isArray(l.claimedBy) ? l.claimedBy : []).includes(m.ign)).length;
+            return `  ・${m.ign}${m.guild ? ` <${m.guild}>` : ''}：${cnt}/${soldLoot.length} ${soldLoot.length > 0 && cnt === soldLoot.length ? '✅已領齊' : '⏳待領收'}`;
+          })
+        ];
+        copyText(lines.join('\n'), '已複製寶物領收進度清單！');
+      });
 
       // Embedded loot handlers
       const lootForm = document.getElementById('addRaidLootForm');
@@ -1363,6 +1570,8 @@ const HEADERS = {
         document.getElementById('suIgn').value = c.ign;
         document.getElementById('suJob').value = c.job;
         document.getElementById('suLevel').value = Math.min(MAX_LEVEL, c.level);
+        const guildEl = document.getElementById('suGuild');
+        if (guildEl) guildEl.value = c.guild || '';
       });
       box.querySelectorAll('[data-cancel-signup]').forEach(b => b.addEventListener('click', () => handleCancelSignup(b.dataset.cancelSignup)));
 
@@ -1377,8 +1586,8 @@ const HEADERS = {
 
       document.getElementById('exportRosterBtn').addEventListener('click', () => {
         const partyLines = activeParties.length
-          ? activeParties.flatMap(p => [`【第 ${p} 小隊 (${parties[p].length}人)】`, ...parties[p].map((s, i) => `  ${i + 1}. ${s.ign} (${s.job} Lv.${s.level}) [${s.role}]`)])
-          : main.map((s, i) => `${i + 1}. ${s.ign} (${s.job} Lv.${s.level}) [${s.role}]${s.hasEye === '是' ? ' 🔥火眼' : ''}${s.needHelm === '是' ? ' 👑求盔' : ''}`);
+          ? activeParties.flatMap(p => [`【第 ${p} 小隊 (${parties[p].length}人)】`, ...parties[p].map((s, i) => `  ${i + 1}. ${s.ign}${s.guild ? ` <${s.guild}>` : ''} (${s.job} Lv.${s.level}) [${s.role}]`)])
+          : main.map((s, i) => `${i + 1}. ${s.ign}${s.guild ? ` <${s.guild}>` : ''} (${s.job} Lv.${s.level}) [${s.role}]${s.hasEye === '是' ? ' 🔥火眼' : ''}${s.needHelm === '是' ? ' 👑求盔' : ''}`);
         const lines = [
           `🔥【${r.title}】`,
           `📅 時間：${r.date} ${r.time} ｜ 團長：${r.hostIgn}`,
@@ -1507,7 +1716,7 @@ const HEADERS = {
                   <div class="bg-stone-900/80 border border-stone-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                       <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300 font-black text-sm shrink-0">${idx + 1}</div>
-                      <div><div class="font-bold text-stone-100 text-sm flex items-center gap-2">${escapeHtml(c.ign)} <span class="text-xs font-normal text-amber-300">Lv.${c.level}</span></div><div class="text-xs text-stone-400 mt-0.5">${escapeHtml(c.job)}${c.note ? ` · ${escapeHtml(c.note)}` : ''}</div></div>
+                      <div><div class="font-bold text-stone-100 text-sm flex flex-wrap items-center gap-2">${escapeHtml(c.ign)} <span class="text-xs font-normal text-amber-300">Lv.${c.level}</span>${c.guild ? `<span class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] font-medium">${escapeHtml(c.guild)}</span>` : ''}</div><div class="text-xs text-stone-400 mt-0.5">${escapeHtml(c.job)}${c.note ? ` · ${escapeHtml(c.note)}` : ''}</div></div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0"><button data-edit-char="${escapeHtml(c.charId)}" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs text-stone-200 border border-stone-700">編輯</button><button data-del-char="${escapeHtml(c.charId)}" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-xs text-red-300 border border-red-500/25">刪除</button></div>
                   </div>
@@ -1526,7 +1735,8 @@ const HEADERS = {
                       <div><label class="block text-xs text-stone-300 mb-1">等級（1～120）*</label><input name="level" type="number" required min="1" max="120" value="${editingChar ? Math.min(120, editingChar.level) : 100}" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-                      <div class="sm:col-span-2"><label class="block text-xs text-stone-300 mb-1">備註（選填）</label><input name="note" value="${escapeHtml(editingChar ? editingChar.note : '')}" placeholder="例：主號 / 可放聖火" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                      <div><label class="block text-xs text-stone-300 mb-1">公會名稱（選填）</label><input name="guild" value="${escapeHtml(editingChar ? (editingChar.guild || '') : '')}" placeholder="例：烈焰同盟" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                      <div><label class="block text-xs text-stone-300 mb-1">備註（選填）</label><input name="note" value="${escapeHtml(editingChar ? editingChar.note : '')}" placeholder="例：主號 / 可放聖火" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
                       <button type="submit" class="ember-btn py-2.5 px-4 rounded-xl text-white text-sm font-bold">${editingChar ? '儲存變更' : '+ 新增角色'}</button>
                     </div>
                   </form>
