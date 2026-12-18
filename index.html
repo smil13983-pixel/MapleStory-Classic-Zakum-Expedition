@@ -522,7 +522,7 @@ const HEADERS = {
     // Backend Adapter: GAS vs Local Demo DB (v4)
     // =========================================================================
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
-    const STORAGE_KEY = 'zakum_expedition_demo_v9';
+    const STORAGE_KEY = 'zakum_expedition_demo_v11';
     const CHECKLIST_MANUAL = [
       { key: 'channel', label: '已確認集合頻道與集合時間' },
       { key: 'potions', label: '已確認藥水與萬能藥攜帶齊全' },
@@ -586,8 +586,12 @@ const HEADERS = {
           { lootId: 'L-104', raidId: 'R-002', raidTitle: '新手友善教學炎團（歡迎無炎來撿盔）', itemName: '披風力量卷軸 60%', category: '卷軸', winnerIgn: '', currency: '台幣', price: 600, splitCount: 2, perPerson: 300, splitMembers: ['系統管理員', '冰雷控場師'], status: '未售出', claimedBy: [], note: '待詢問買家', createdByUserId: 'U-admin01', createdAt: '2026-12-18 23:40:00' }
         ],
         costs: [
-          { costId: 'K-101', raidId: 'R-001', itemName: '火焰之眼', currency: '楓幣', amount: 500000, payer: '火焰龍騎士', note: '前置已備', createdByUserId: 'U-demo001', createdAt: '2026-12-18 20:05:00' },
-          { costId: 'K-102', raidId: 'R-001', itemName: '萬能藥', currency: '楓幣', amount: 100000, payer: '火焰龍騎士', note: '100 瓶公用', createdByUserId: 'U-demo001', createdAt: '2026-12-18 20:08:00' }
+          { costId: 'K-101', raidId: 'R-001', itemName: '火焰之眼', currency: '楓幣', amount: 500000, payer: '火焰龍騎士', splitMembers: [], paidBy: ['火焰龍騎士', '暗殺爆擊王'], note: '前置已備', createdByUserId: 'U-demo001', createdAt: '2026-12-18 20:05:00' },
+          { costId: 'K-102', raidId: 'R-001', itemName: '萬能藥', currency: '楓幣', amount: 100000, payer: '火焰龍騎士', splitMembers: [], paidBy: ['火焰龍騎士'], note: '100 瓶公用', createdByUserId: 'U-demo001', createdAt: '2026-12-18 20:08:00' }
+        ],
+        messages: [
+          { msgId: 'M-101', raidId: 'R-001', userId: 'U-demo001', authorName: '火焰龍騎士', authorRole: 'member', content: '大家晚上 8:50 先在 3 頻冰原雪域集合，記得帶夠萬能藥與超級藥水！', createdAt: '2026-12-18 20:15:00' },
+          { msgId: 'M-102', raidId: 'R-001', userId: 'U-admin01', authorName: '暗殺爆擊王', authorRole: 'admin', content: '收到，我這邊準時到，需要我多帶一組魔法石嗎？', createdAt: '2026-12-18 21:02:30' }
         ]
       };
     }
@@ -624,7 +628,7 @@ const HEADERS = {
           const raids = [...db.raids].sort((a, b) => (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time));
           const avatarMap = {};
           db.users.forEach(u => { if (u.avatar) avatarMap[u.userId] = u.avatar; });
-          return { ok: true, raids, signups: db.signups, loot: db.loot, costs: db.costs || [], avatarMap };
+          return { ok: true, raids, signups: db.signups, loot: db.loot, costs: db.costs || [], messages: db.messages || [], avatarMap };
         }
         if (fnName === 'registerUser') {
           const f = args[0], username = String(f.username || '').trim(), password = String(f.password || '');
@@ -890,6 +894,39 @@ const HEADERS = {
           saveDemoDB(db);
           return { ok: true, data: this.localExec('getDashboardData', []) };
         }
+        if (fnName === 'toggleCostPaid') {
+          const [token, costId, ign] = args, user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入' };
+          const targetIgn = String(ign || '').trim();
+          const target = (db.costs || []).find(c => c.costId === costId);
+          if (!target) return { ok: false, error: '找不到此費用紀錄' };
+          const raid = db.raids.find(r => r.raidId === target.raidId);
+          const isManager = (raid && raid.hostUserId === user.userId) || user.role === 'admin';
+          const isSelf = db.signups.some(s => s.raidId === target.raidId && s.userId === user.userId && s.ign === targetIgn && s.status !== '已取消');
+          if (!isManager && !isSelf) return { ok: false, error: '僅能更新本人的繳納狀態，或由團長／管理員操作' };
+          if (!Array.isArray(target.paidBy)) target.paidBy = [];
+          const idx = target.paidBy.indexOf(targetIgn);
+          if (idx === -1) target.paidBy.push(targetIgn);
+          else target.paidBy.splice(idx, 1);
+          saveDemoDB(db);
+          return { ok: true, data: this.localExec('getDashboardData', []) };
+        }
+        if (fnName === 'markAllPaidForMember') {
+          const [token, raidId, ign, markPaid] = args, user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入' };
+          const raid = db.raids.find(r => r.raidId === raidId);
+          if (!raid || (raid.hostUserId !== user.userId && user.role !== 'admin')) return { ok: false, error: '僅團長或管理員可批次標記繳納' };
+          const targetIgn = String(ign || '').trim();
+          (db.costs || []).forEach(c => {
+            if (c.raidId !== raidId) return;
+            if (!Array.isArray(c.paidBy)) c.paidBy = [];
+            const idx = c.paidBy.indexOf(targetIgn);
+            if (markPaid && idx === -1) c.paidBy.push(targetIgn);
+            if (!markPaid && idx !== -1) c.paidBy.splice(idx, 1);
+          });
+          saveDemoDB(db);
+          return { ok: true, data: this.localExec('getDashboardData', []) };
+        }
         if (fnName === 'deleteCost') {
           const [token, costId] = args, user = findByToken(token);
           if (!user) return { ok: false, error: '請先登入' };
@@ -898,6 +935,43 @@ const HEADERS = {
           const raid = db.raids.find(r => r.raidId === target.raidId);
           if ((!raid || raid.hostUserId !== user.userId) && user.role !== 'admin') return { ok: false, error: '僅團長或管理員可刪除' };
           db.costs = db.costs.filter(c => c.costId !== costId);
+          saveDemoDB(db);
+          return { ok: true, data: this.localExec('getDashboardData', []) };
+        }
+        if (fnName === 'addMessage') {
+          const [token, form] = args, user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入後再留言' };
+          const raidId = String(form.raidId || '').trim();
+          const raid = db.raids.find(r => r.raidId === raidId);
+          if (!raid) return { ok: false, error: '找不到對應的遠征團' };
+          const content = String(form.content || '').trim();
+          if (!content) return { ok: false, error: '請輸入留言內容' };
+          if (content.length > 500) return { ok: false, error: '留言內容不可超過 500 字' };
+          const authorName = String(form.authorName || user.username).trim().slice(0, 40) || user.username;
+          const now = new Date();
+          const ts = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0');
+          db.messages = db.messages || [];
+          db.messages.push({
+            msgId: 'M-' + Math.random().toString(36).slice(2, 10),
+            raidId,
+            userId: user.userId,
+            authorName,
+            authorRole: user.role || 'member',
+            content,
+            createdAt: ts
+          });
+          saveDemoDB(db);
+          return { ok: true, data: this.localExec('getDashboardData', []) };
+        }
+        if (fnName === 'deleteMessage') {
+          const [token, msgId] = args, user = findByToken(token);
+          if (!user) return { ok: false, error: '請先登入' };
+          const target = (db.messages || []).find(m => m.msgId === msgId);
+          if (!target) return { ok: false, error: '找不到此留言' };
+          const raid = db.raids.find(r => r.raidId === target.raidId);
+          const canDel = target.userId === user.userId || (raid && raid.hostUserId === user.userId) || user.role === 'admin';
+          if (!canDel) return { ok: false, error: '僅留言作者、團長或管理員可刪除' };
+          db.messages = (db.messages || []).filter(m => m.msgId !== msgId);
           saveDemoDB(db);
           return { ok: true, data: this.localExec('getDashboardData', []) };
         }
@@ -931,6 +1005,7 @@ const HEADERS = {
       signups: [],
       loot: [],
       costs: [],
+      messages: [],
       avatarMap: {},
       activeRaidId: null,
       detailSubTab: 'signup',
@@ -972,6 +1047,7 @@ const HEADERS = {
       state.signups = d.signups || [];
       state.loot = d.loot || [];
       state.costs = d.costs || [];
+      state.messages = d.messages || [];
       state.avatarMap = d.avatarMap || state.avatarMap;
     }
 
@@ -1254,7 +1330,14 @@ const HEADERS = {
         </tr>
       `;
       }).join('') : `<tr><td colspan="${canManage ? 8 : 7}" class="px-3.5 py-6 text-center text-stone-500 text-xs">目前無紀錄</td></tr>`;
-      const activeSubTab = ['signup', 'party', 'loot', 'claim'].includes(state.detailSubTab) ? state.detailSubTab : 'signup';
+      const raidMessages = (state.messages || []).filter(m => m.raidId === r.raidId).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      const myMsgSignup = state.user ? main.concat(wait).find(s => s.userId === state.user.userId) : null;
+      const msgAuthorOptions = state.user ? Array.from(new Set([
+        ...(myMsgSignup ? [myMsgSignup.ign] : []),
+        ...(state.characters || []).map(c => c.ign),
+        state.user.username
+      ].filter(Boolean))) : [];
+      const activeSubTab = ['signup', 'party', 'loot', 'claim', 'fee'].includes(state.detailSubTab) ? state.detailSubTab : 'signup';
       const getLootTargets = (l) => {
         const sm = Array.isArray(l.splitMembers) && l.splitMembers.length ? l.splitMembers : main.map(m => m.ign);
         return sm.map(ign => main.find(m => m.ign === ign) || { ign, userId: '', guild: '' });
@@ -1265,6 +1348,23 @@ const HEADERS = {
         return sum + getLootTargets(l).filter(m => cb.includes(m.ign)).length;
       }, 0);
       const claimPct = totalClaimSlots > 0 ? Math.round((doneClaimSlots / totalClaimSlots) * 100) : 0;
+      const getCostTargets = (c) => {
+        const sm = Array.isArray(c.splitMembers) && c.splitMembers.length ? c.splitMembers : main.map(m => m.ign);
+        return sm.map(ign => main.find(m => m.ign === ign) || { ign, userId: '', guild: '' });
+      };
+      const getCostPerPerson = (c) => {
+        const n = Math.max(1, getCostTargets(c).length);
+        return Math.ceil((Number(c.amount) || 0) / n);
+      };
+      const totalFeeSlots = raidCosts.reduce((sum, c) => sum + getCostTargets(c).length, 0);
+      const doneFeeSlots = raidCosts.reduce((sum, c) => {
+        const pb = Array.isArray(c.paidBy) ? c.paidBy : [];
+        return sum + getCostTargets(c).filter(m => pb.includes(m.ign)).length;
+      }, 0);
+      const feePct = totalFeeSlots > 0 ? Math.round((doneFeeSlots / totalFeeSlots) * 100) : 0;
+      const getMemberFeeOwed = (ign, cur) => raidCosts
+        .filter(c => (c.currency || '楓幣') === cur && getCostTargets(c).some(t => t.ign === ign))
+        .reduce((sum, c) => sum + getCostPerPerson(c), 0);
       const getMemberOwed = (ign, cur) => soldLoot
         .filter(l => (cur === '台幣' ? l.currency === '台幣' : (l.currency || '楓幣') === '楓幣'))
         .filter(l => getLootTargets(l).some(t => t.ign === ign))
@@ -1328,6 +1428,10 @@ const HEADERS = {
                 <i data-lucide="clipboard-check" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>開團檢核：<strong>${checklistDoneCount} / ${checklistTotalCount}</strong></span>
               </div>
+              <button type="button" id="jumpMsgBoardBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-xs text-amber-200 w-fit transition-colors">
+                <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>留言板：<strong>${raidMessages.length} 則</strong></span>
+              </button>
               <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/25 text-xs text-red-200 w-fit">
               <i data-lucide="eye" class="w-3.5 h-3.5 text-red-400 shrink-0"></i>
               <span>已配備火焰之眼：<strong>${eyeMembers.length} 人</strong>${eyeMembers.length ? `（${eyeMembers.map(m => escapeHtml(m.ign)).join('、')}）` : ''}</span>
@@ -1349,6 +1453,9 @@ const HEADERS = {
           </button>
           <button data-subtab="claim" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${activeSubTab === 'claim' ? 'bg-violet-500/20 text-violet-200 border border-violet-500/30' : 'text-stone-400 hover:text-stone-200'}">
             <i data-lucide="package-check" class="w-4 h-4"></i>寶物領收（${doneClaimSlots}/${totalClaimSlots}）
+          </button>
+          <button data-subtab="fee" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 ${activeSubTab === 'fee' ? 'bg-orange-500/20 text-orange-200 border border-orange-500/30' : 'text-stone-400 hover:text-stone-200'}">
+            <i data-lucide="wallet" class="w-4 h-4"></i>費用繳納（${doneFeeSlots}/${totalFeeSlots}）
           </button>
         </div>
 
@@ -1730,61 +1837,6 @@ const HEADERS = {
             </div>
           </div>
 
-          <!-- Raid Cost List (開團成本清單) -->
-          <div class="glass-card rounded-2xl p-5 space-y-4 border-orange-500/25">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base font-bold text-orange-200 flex items-center gap-2"><i data-lucide="receipt" class="w-4 h-4 text-orange-400"></i>開團成本清單（支出紀錄）</h3>
-                <p class="text-xs text-stone-400 mt-0.5">記錄本團消耗的火眼、藥水或補貼支出，並自動計算淨收益</p>
-              </div>
-              <div class="flex flex-wrap gap-2 text-xs font-bold">
-                <span class="px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-200">成本楓幣：${fmtMeso(costMeso)}</span>
-                <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300">成本台幣：NT$ ${fmtMeso(costTwd)}</span>
-                <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-200">淨收益：${fmtMeso(raidSoldMeso - costMeso)} 楓幣 / NT$ ${fmtMeso(raidSoldTwd - costTwd)}</span>
-              </div>
-            </div>
-            ${canManage ? `
-              <form id="addCostForm" class="space-y-3 bg-stone-900/60 border border-stone-800 rounded-xl p-4">
-                <div class="flex flex-wrap items-center gap-1.5 text-xs text-stone-400">
-                  <span>預設選項快速填入：</span>
-                  ${COST_PRESETS.map(p => `<button type="button" data-cost-preset="${escapeHtml(p.name)}" data-cost-cur="${p.currency}" data-cost-amt="${p.amount}" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700">${escapeHtml(p.name)}</button>`).join('')}
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-end">
-                  <div class="col-span-2 sm:col-span-1"><label class="block text-xs text-stone-300 mb-1">項目名稱 *</label><input id="costItemName" name="itemName" required placeholder="例：火焰之眼" class="w-full bg-stone-950 border border-stone-700 focus:border-orange-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
-                  <div><label class="block text-xs text-stone-300 mb-1">幣別</label><select id="costCurrency" name="currency" class="w-full bg-stone-950 border border-stone-700 focus:border-orange-500 rounded-xl px-2.5 py-2 text-sm outline-none"><option value="楓幣">楓幣</option><option value="台幣">台幣</option></select></div>
-                  <div><label class="block text-xs text-stone-300 mb-1">金額 *</label><input id="costAmount" name="amount" type="number" min="0" required value="0" class="w-full bg-stone-950 border border-stone-700 focus:border-orange-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
-                  <div><label class="block text-xs text-stone-300 mb-1">墊付人（選填）</label><input name="payer" placeholder="角色 ID" class="w-full bg-stone-950 border border-stone-700 focus:border-orange-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
-                  <button type="submit" class="ember-btn py-2 px-4 rounded-xl text-white text-sm font-bold">+ 新增成本</button>
-                </div>
-              </form>
-            ` : ''}
-            <div class="overflow-x-auto border border-stone-800 rounded-xl">
-              <table class="w-full text-xs sm:text-sm text-left">
-                <thead class="bg-stone-900 text-stone-400 text-xs">
-                  <tr>
-                    <th class="px-3.5 py-2.5">項目名稱</th>
-                    <th class="px-3.5 py-2.5">幣別</th>
-                    <th class="px-3.5 py-2.5 text-right">金額</th>
-                    <th class="px-3.5 py-2.5">墊付人</th>
-                    <th class="px-3.5 py-2.5">備註</th>
-                    ${canManage ? '<th class="px-3.5 py-2.5 text-right">操作</th>' : ''}
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-stone-800/80">
-                  ${raidCosts.length ? raidCosts.map(c => `
-                    <tr class="hover:bg-stone-800/40">
-                      <td class="px-3.5 py-2.5 font-semibold text-orange-100">${escapeHtml(c.itemName)}</td>
-                      <td class="px-3.5 py-2.5">${curBadge(c.currency)}</td>
-                      <td class="px-3.5 py-2.5 text-right font-mono text-stone-200">${fmtMoney(c.amount, c.currency)}</td>
-                      <td class="px-3.5 py-2.5 text-stone-300">${escapeHtml(c.payer || '—')}</td>
-                      <td class="px-3.5 py-2.5 text-stone-400 text-xs">${escapeHtml(c.note || '—')}</td>
-                      ${canManage ? `<td class="px-3.5 py-2.5 text-right"><button type="button" data-del-cost="${escapeHtml(c.costId)}" class="text-red-400 hover:text-red-300 text-xs">刪除</button></td>` : ''}
-                    </tr>
-                  `).join('') : `<tr><td colspan="${canManage ? 6 : 5}" class="px-3.5 py-6 text-center text-stone-500 text-xs">尚未登記開團成本</td></tr>`}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
 
         <!-- Dedicated Loot Claim Tab (寶物領收) -->
@@ -1867,14 +1919,296 @@ const HEADERS = {
             }).join('') : '<div class="glass-card rounded-2xl p-8 text-center text-sm text-stone-500">目前尚無「已售出」寶物，請先至「掉寶結算」將寶物設為已售出後進行領收確認。</div>'}
           </div>
         </div>
+
+        <!-- TAB 5: FEE PAYMENT (費用繳納) -->
+        <div class="${activeSubTab === 'fee' ? 'space-y-5' : 'hidden'}">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="glass-card rounded-2xl p-4"><div class="text-xs text-stone-400">開團費用項目</div><div class="text-2xl font-black text-orange-300 mt-0.5">${raidCosts.length} 項</div></div>
+            <div class="glass-card rounded-2xl p-4"><div class="text-xs text-stone-400">費用楓幣總額</div><div class="text-lg sm:text-xl font-black text-amber-200 mt-0.5">${fmtMeso(costMeso)} 楓幣</div></div>
+            <div class="glass-card rounded-2xl p-4"><div class="text-xs text-stone-400">費用台幣總額</div><div class="text-lg sm:text-xl font-black text-sky-300 mt-0.5">NT$ ${fmtMeso(costTwd)}</div></div>
+            <div class="glass-card rounded-2xl p-4">
+              <div class="text-xs text-stone-400">繳納完成進度</div>
+              <div class="text-2xl font-black text-emerald-300 mt-0.5">${feePct}%</div>
+              <div class="h-1.5 rounded-full bg-stone-800 overflow-hidden mt-1.5"><div class="h-full rounded-full bg-gradient-to-r from-orange-500 to-emerald-400" style="width:${feePct}%"></div></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-stone-400">團長與管理員可切換任意團員繳納狀態；登入團員可自行勾選「我已繳納」。</p>
+            <button id="exportFeeBtn" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-orange-200 border border-stone-700 text-xs font-semibold flex items-center gap-1.5"><i data-lucide="copy" class="w-3.5 h-3.5"></i>複製繳納進度清單</button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3 border-orange-500/20">
+            <h3 class="text-base font-bold text-orange-200">團員繳納總覽（${main.length} 人）</h3>
+            <div class="overflow-x-auto border border-stone-800 rounded-xl">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-stone-900 text-stone-400 text-xs">
+                  <tr>
+                    <th class="px-3.5 py-2.5">團員 / 公會</th>
+                    <th class="px-3.5 py-2.5 text-right">應繳楓幣</th>
+                    <th class="px-3.5 py-2.5 text-right">應繳台幣</th>
+                    <th class="px-3.5 py-2.5">繳納進度</th>
+                    ${canManage ? '<th class="px-3.5 py-2.5 text-right">批次操作</th>' : ''}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-800/80">
+                  ${main.length ? main.map(m => {
+                    const assignedCosts = raidCosts.filter(c => getCostTargets(c).some(t => t.ign === m.ign));
+                    const cnt = assignedCosts.filter(c => (Array.isArray(c.paidBy) ? c.paidBy : []).includes(m.ign)).length;
+                    const allDone = assignedCosts.length > 0 && cnt === assignedCosts.length;
+                    const mMeso = getMemberFeeOwed(m.ign, '楓幣');
+                    const mTwd = getMemberFeeOwed(m.ign, '台幣');
+                    return `
+                      <tr class="hover:bg-stone-800/40">
+                        <td class="px-3.5 py-2.5"><div class="flex items-center gap-2">${avatarHtml(state.avatarMap[m.userId] || (state.user && state.user.userId === m.userId ? state.user.avatar : ''), m.ign, 'w-6 h-6 text-[10px]')}<span class="font-semibold text-stone-100">${escapeHtml(m.ign)}</span>${m.guild ? `<span class="text-[11px] text-sky-400/90">&lt;${escapeHtml(m.guild)}&gt;</span>` : ''}</div></td>
+                        <td class="px-3.5 py-2.5 text-right font-mono text-amber-200">${fmtMeso(mMeso)} 楓幣</td>
+                        <td class="px-3.5 py-2.5 text-right font-mono text-sky-300">NT$ ${fmtMeso(mTwd)}</td>
+                        <td class="px-3.5 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-semibold border ${assignedCosts.length === 0 ? 'bg-stone-800 text-stone-400 border-stone-700' : allDone ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30'}">${assignedCosts.length === 0 ? '無費用' : `${cnt} / ${assignedCosts.length} ${allDone ? '已繳清' : '待繳納'}`}</span></td>
+                        ${canManage ? `<td class="px-3.5 py-2.5 text-right">${assignedCosts.length ? `<button data-mark-all-fee="${escapeHtml(m.ign)}" data-mark-fee-val="${allDone ? '0' : '1'}" class="px-2.5 py-1 rounded-lg text-xs font-medium border ${allDone ? 'bg-stone-800 hover:bg-stone-700 text-stone-300 border-stone-700' : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'}">${allDone ? '重設未繳' : '全部已繳'}</button>` : '<span class="text-stone-600 text-xs">—</span>'}</td>` : ''}
+                      </tr>
+                    `;
+                  }).join('') : `<tr><td colspan="${canManage ? 5 : 4}" class="px-3.5 py-8 text-center text-stone-500">目前尚無正取團員</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-stone-100">逐項費用繳納確認</h3>
+            ${raidCosts.length ? raidCosts.map(c => {
+              const paidList = Array.isArray(c.paidBy) ? c.paidBy : [];
+              const targets = getCostTargets(c);
+              const perPerson = getCostPerPerson(c);
+              return `
+                <div class="glass-card rounded-2xl p-4 space-y-3 border-orange-500/20">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="space-y-0.5">
+                      <div class="font-bold text-stone-100 flex items-center gap-2">
+                        <span>${escapeHtml(c.itemName)}</span>
+                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-200 border border-orange-500/30">${escapeHtml(c.currency || '楓幣')}</span>
+                      </div>
+                      <div class="text-xs text-stone-400">
+                        墊付人：<strong class="text-stone-200">${escapeHtml(c.payer || '未填寫')}</strong> ｜ 總額：${c.currency === '台幣' ? `NT$ ${fmtMeso(c.amount)}` : `${fmtMeso(c.amount)} 楓幣`} ｜ 每人應繳：<strong class="text-orange-200">${c.currency === '台幣' ? `NT$ ${fmtMeso(perPerson)}` : `${fmtMeso(perPerson)} 楓幣`}</strong>${c.note ? ` ｜ ${escapeHtml(c.note)}` : ''}
+                      </div>
+                    </div>
+                    <span class="text-xs font-semibold text-stone-300">已繳 ${targets.filter(m => paidList.includes(m.ign)).length} / ${targets.length}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${targets.length ? targets.map(m => {
+                      const paid = paidList.includes(m.ign);
+                      const isMe = state.user && m.userId === state.user.userId;
+                      const canToggle = canManage || isMe;
+                      return `<button ${canToggle ? `data-toggle-fee="${escapeHtml(c.costId)}" data-fee-ign="${escapeHtml(m.ign)}"` : 'disabled'} class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors flex items-center gap-1.5 ${paid ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-200' : 'bg-stone-900 border-stone-700 text-stone-300'} ${canToggle ? 'hover:border-orange-400 cursor-pointer' : 'opacity-75 cursor-default'}"><span>${paid ? '✓' : '○'}</span><span>${escapeHtml(m.ign)}</span></button>`;
+                    }).join('') : '<span class="text-xs text-stone-500">尚未有正取團員可分攤</span>'}
+                  </div>
+                </div>
+              `;
+            }).join('') : '<div class="glass-card rounded-2xl p-8 text-center text-sm text-stone-500">目前尚無開團費用項目，請先於下方「開團成本清單」新增支出。</div>'}
+          </div>
+
+          <!-- Raid Cost List (開團成本清單) -->
+          <div class="glass-card rounded-2xl p-5 space-y-4 border-orange-500/25">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-orange-200 flex items-center gap-2"><i data-lucide="receipt" class="w-4 h-4 text-orange-400"></i>開團成本清單（支出紀錄）</h3>
+                <p class="text-xs text-stone-400 mt-0.5">記錄本團消耗的火眼、藥水或補貼支出，並自動計算淨收益</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-bold">
+                <span class="px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-200">成本楓幣：${fmtMeso(costMeso)}</span>
+                <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300">成本台幣：NT$ ${fmtMeso(costTwd)}</span>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-200">淨收益：${fmtMeso(raidSoldMeso - costMeso)} 楓幣 / NT$ ${fmtMeso(raidSoldTwd - costTwd)}</span>
+              </div>
+            </div>
+            ${canManage ? `
+              <form id="addCostForm" class="space-y-3 bg-stone-900/60 border border-stone-800 rounded-xl p-4">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs text-stone-400">
+                  <span>預設選項快速填入：</span>
+                  ${COST_PRESETS.map(p => `<button type="button" data-cost-preset="${escapeHtml(p.name)}" data-cost-cur="${p.currency}" data-cost-amt="${p.amount}" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700">${escapeHtml(p.name)}</button>`).join('')}
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-end">
+                  <div class="col-span-2 sm:col-span-1"><label class="block text-xs text-stone-300 mb-1">項目名稱 *</label><input id="costItemName" name="itemName" required placeholder="例：火焰之眼" class="w-full bg-stone-950 border border-stone-700 focus:border-orange-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                  <div><label class="block text-xs text-stone-300 mb-1">幣別</label><select id="costCurrency" name="currency" class="w-full bg-stone-950 border border-stone-700 focus:border-orange-500 rounded-xl px-2.5 py-2 text-sm outline-none"><option value="楓幣">楓幣</option><option value="台幣">台幣</option></select></div>
+                  <div><label class="block text-xs text-stone-300 mb-1">金額 *</label><input id="costAmount" name="amount" type="number" min="0" required value="0" class="w-full bg-stone-950 border border-stone-700 focus:border-orange-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                  <div><label class="block text-xs text-stone-300 mb-1">墊付人（選填）</label><input name="payer" placeholder="角色 ID" class="w-full bg-stone-950 border border-stone-700 focus:border-orange-500 rounded-xl px-3 py-2 text-sm outline-none" /></div>
+                  <button type="submit" class="ember-btn py-2 px-4 rounded-xl text-white text-sm font-bold">+ 新增成本</button>
+                </div>
+              </form>
+            ` : ''}
+            <div class="overflow-x-auto border border-stone-800 rounded-xl">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-stone-900 text-stone-400 text-xs">
+                  <tr>
+                    <th class="px-3.5 py-2.5">項目名稱</th>
+                    <th class="px-3.5 py-2.5">幣別</th>
+                    <th class="px-3.5 py-2.5 text-right">金額</th>
+                    <th class="px-3.5 py-2.5">墊付人</th>
+                    <th class="px-3.5 py-2.5">備註</th>
+                    ${canManage ? '<th class="px-3.5 py-2.5 text-right">操作</th>' : ''}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-800/80">
+                  ${raidCosts.length ? raidCosts.map(c => `
+                    <tr class="hover:bg-stone-800/40">
+                      <td class="px-3.5 py-2.5 font-semibold text-orange-100">${escapeHtml(c.itemName)}</td>
+                      <td class="px-3.5 py-2.5">${curBadge(c.currency)}</td>
+                      <td class="px-3.5 py-2.5 text-right font-mono text-stone-200">${fmtMoney(c.amount, c.currency)}</td>
+                      <td class="px-3.5 py-2.5 text-stone-300">${escapeHtml(c.payer || '—')}</td>
+                      <td class="px-3.5 py-2.5 text-stone-400 text-xs">${escapeHtml(c.note || '—')}</td>
+                      ${canManage ? `<td class="px-3.5 py-2.5 text-right"><button type="button" data-del-cost="${escapeHtml(c.costId)}" class="text-red-400 hover:text-red-300 text-xs">刪除</button></td>` : ''}
+                    </tr>
+                  `).join('') : `<tr><td colspan="${canManage ? 6 : 5}" class="px-3.5 py-6 text-center text-stone-500 text-xs">尚未登記開團成本</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- RAID MESSAGE BOARD -->
+        <div id="raidMessageBoard" class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-3">
+            <h3 class="font-bold text-stone-100 flex items-center gap-2">
+              <i data-lucide="message-square" class="w-4 h-4 text-amber-400"></i>
+              遠征團留言板
+              <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-500/30">${raidMessages.length} 則</span>
+            </h3>
+            <span class="text-xs text-stone-400">集合協調、補給確認與團務公告皆可於此討論</span>
+          </div>
+
+          ${state.user ? `
+            <form id="raidMsgForm" class="space-y-3 bg-stone-900/50 border border-stone-800/80 rounded-xl p-3.5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label for="raidMsgAuthor" class="text-xs text-stone-400 shrink-0">發言身份</label>
+                <select id="raidMsgAuthor" class="px-2.5 py-1.5 rounded-lg bg-stone-950/90 border border-stone-700 text-xs text-stone-100 focus:outline-none focus:border-amber-500">
+                  ${msgAuthorOptions.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('')}
+                </select>
+                <span class="text-[11px] text-stone-500 ml-auto hidden sm:inline">提示：按 Ctrl + Enter 快速送出</span>
+              </div>
+              <textarea id="raidMsgContent" rows="2" maxlength="500" placeholder="輸入想跟團員說的話（集合頻道、補給需求、遲到通知…）" class="w-full px-3 py-2 rounded-xl bg-stone-950/90 border border-stone-700 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500 resize-y"></textarea>
+              <div class="flex items-center justify-end">
+                <button type="submit" class="ember-btn px-4 py-1.5 rounded-xl text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>送出留言
+                </button>
+              </div>
+            </form>
+          ` : `
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-stone-900/50 border border-stone-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-stone-400">
+              <span>登入帳號後即可在本團留言板發言。</span>
+              <button type="button" id="msgLoginBtn" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 text-amber-200 font-semibold transition-colors">立即登入</button>
+            </div>
+          `}
+
+          <div class="space-y-2.5">
+            ${raidMessages.length ? raidMessages.map(m => {
+              const isHostMsg = m.userId === r.hostUserId;
+              const isAdminMsg = m.authorRole === 'admin';
+              const canDelMsg = state.user && (state.user.userId === m.userId || state.user.userId === r.hostUserId || isAdmin());
+              return `
+                <div class="flex gap-3 p-3.5 rounded-xl bg-stone-900/60 border border-stone-800/80 hover:border-stone-700/80 transition-colors">
+                  <div class="shrink-0 mt-0.5">${avatarHtml(state.avatarMap[m.userId], m.authorName, 'w-8 h-8 text-xs')}</div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-bold text-sm text-stone-100">${escapeHtml(m.authorName)}</span>
+                      ${isHostMsg ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">團長</span>' : ''}
+                      ${isAdminMsg ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">管理員</span>' : ''}
+                      <span class="text-[11px] text-stone-500 inline-flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${escapeHtml(m.createdAt || '')}</span>
+                      ${canDelMsg ? `<button type="button" data-del-msg="${escapeHtml(m.msgId)}" class="ml-auto text-[11px] text-stone-500 hover:text-rose-400 inline-flex items-center gap-1 transition-colors" title="刪除留言"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i>刪除</button>` : ''}
+                    </div>
+                    <p class="text-sm text-stone-200 whitespace-pre-wrap break-words leading-relaxed">${escapeHtml(m.content)}</p>
+                  </div>
+                </div>
+              `;
+            }).join('') : `
+              <div class="text-center py-8 text-sm text-stone-500 bg-stone-900/30 rounded-xl border border-dashed border-stone-800">
+                目前還沒有留言，快來留下第一則消息吧！
+              </div>
+            `}
+          </div>
+        </div>
       `;
 
       document.getElementById('backToLobbyBtn').addEventListener('click', () => switchTab('lobby'));
+      const jumpMsgBtn = document.getElementById('jumpMsgBoardBtn');
+      if (jumpMsgBtn) jumpMsgBtn.addEventListener('click', () => {
+        const el = document.getElementById('raidMessageBoard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      const msgLoginBtn = document.getElementById('msgLoginBtn');
+      if (msgLoginBtn) msgLoginBtn.addEventListener('click', () => { switchAuthTab('login'); openModal('authModal'); });
+      const raidMsgForm = document.getElementById('raidMsgForm');
+      const raidMsgContent = document.getElementById('raidMsgContent');
+      if (raidMsgContent && raidMsgForm) {
+        raidMsgContent.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            raidMsgForm.requestSubmit();
+          }
+        });
+      }
+      if (raidMsgForm) {
+        raidMsgForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const content = (document.getElementById('raidMsgContent').value || '').trim();
+          const authorName = document.getElementById('raidMsgAuthor').value;
+          if (!content) { showToast('請輸入留言內容', 'error'); return; }
+          const res = await api.call('addMessage', state.token, { raidId: r.raidId, authorName, content });
+          if (!res || !res.ok) { showToast(res?.error || '留言失敗', 'error'); return; }
+          syncData(res.data);
+          showToast('留言已送出', 'success');
+          refreshAll();
+        });
+      }
+      box.querySelectorAll('[data-del-msg]').forEach(btn => btn.addEventListener('click', async () => {
+        if (btn.dataset.confirming !== '1') {
+          btn.dataset.confirming = '1';
+          btn.classList.add('text-rose-400', 'font-semibold');
+          btn.innerHTML = '<span>確認刪除？</span>';
+          setTimeout(() => {
+            if (btn.isConnected && btn.dataset.confirming === '1') {
+              btn.dataset.confirming = '0';
+              btn.classList.remove('text-rose-400', 'font-semibold');
+              btn.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>刪除';
+              lucide.createIcons();
+            }
+          }, 4000);
+          return;
+        }
+        const res = await api.call('deleteMessage', state.token, btn.dataset.delMsg);
+        if (!res || !res.ok) { showToast(res?.error || '刪除失敗', 'error'); return; }
+        syncData(res.data);
+        showToast('已刪除留言', 'success');
+        refreshAll();
+      }));
       box.querySelectorAll('[data-subtab]').forEach(btn => btn.addEventListener('click', () => {
         state.detailSubTab = btn.dataset.subtab;
         renderRaidDetailPage();
         lucide.createIcons();
       }));
+      box.querySelectorAll('[data-toggle-fee]').forEach(btn => btn.addEventListener('click', async () => {
+        const res = await api.call('toggleCostPaid', state.token, btn.dataset.toggleFee, btn.dataset.feeIgn);
+        if (res.ok) { syncData(res.data); showToast('已更新繳納狀態', 'success'); refreshAll(); }
+        else showToast(res.error || '更新失敗', 'error');
+      }));
+      box.querySelectorAll('[data-mark-all-fee]').forEach(btn => btn.addEventListener('click', async () => {
+        const markVal = btn.dataset.markFeeVal === '1';
+        const res = await api.call('markAllPaidForMember', state.token, r.raidId, btn.dataset.markAllFee, markVal);
+        if (res.ok) { syncData(res.data); showToast(markVal ? '已將該團員全部設為已繳納' : '已重設為未繳納', 'success'); refreshAll(); }
+        else showToast(res.error || '更新失敗', 'error');
+      }));
+      const expFeeBtn = document.getElementById('exportFeeBtn');
+      if (expFeeBtn) expFeeBtn.addEventListener('click', () => {
+        const lines = [
+          `💰【${r.title}・費用繳納進度】`,
+          `完成度：${doneFeeSlots} / ${totalFeeSlots}（${feePct}%）`,
+          `總費用：${fmtMeso(costMeso)} 楓幣 / NT$ ${fmtMeso(costTwd)}`,
+          ...main.map(m => {
+            const assignedCosts = raidCosts.filter(c => getCostTargets(c).some(t => t.ign === m.ign));
+            const cnt = assignedCosts.filter(c => (Array.isArray(c.paidBy) ? c.paidBy : []).includes(m.ign)).length;
+            const statusTxt = assignedCosts.length === 0 ? '無費用' : cnt === assignedCosts.length ? '已繳清' : `待繳 (${cnt}/${assignedCosts.length})`;
+            return `- ${m.ign}：${fmtMeso(getMemberFeeOwed(m.ign, '楓幣'))} 楓幣 / NT$ ${fmtMeso(getMemberFeeOwed(m.ign, '台幣'))} [${statusTxt}]`;
+          })
+        ];
+        navigator.clipboard.writeText(lines.join('\n')).then(() => showToast('已複製繳納進度清單', 'success')).catch(() => showToast('複製失敗', 'error'));
+      });
       box.querySelectorAll('[data-toggle-claim]').forEach(btn => btn.addEventListener('click', async () => {
         const res = await api.call('toggleLootClaim', state.token, btn.dataset.toggleClaim, btn.dataset.claimIgn);
         if (res.ok) { syncData(res.data); showToast('已更新領收狀態', 'success'); refreshAll(); }
