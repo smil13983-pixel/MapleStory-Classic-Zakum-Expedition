@@ -150,6 +150,9 @@
         <button data-tab="lobby" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
           <i data-lucide="swords" class="w-4 h-4"></i>遠征團大廳
         </button>
+        <button data-tab="guide" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-4 h-4"></i>炎魔攻略
+        </button>
         <button data-tab="mine" class="tab-btn px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5">
           <i data-lucide="calendar-check" class="w-4 h-4"></i>我的團務
         </button>
@@ -172,6 +175,9 @@
     <div class="md:hidden border-t border-stone-800/80 px-2 py-1.5 flex items-center justify-around gap-1 bg-[#140f0d]">
       <button data-tab="lobby" class="tab-btn-mobile flex-1 py-1.5 px-1 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1">
         <i data-lucide="swords" class="w-3.5 h-3.5"></i>大廳
+      </button>
+      <button data-tab="guide" class="tab-btn-mobile flex-1 py-1.5 px-1 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1">
+        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>攻略
       </button>
       <button data-tab="mine" class="tab-btn-mobile flex-1 py-1.5 px-1 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1">
         <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>團務
@@ -254,6 +260,136 @@
 
     <!-- STANDALONE RAID DETAIL PAGE (WITH PARTY ASSIGNMENT) -->
     <section id="view-raid-detail" class="hidden space-y-5"></section>
+
+    <!-- TAB: ZAKUM GUIDE (炎魔攻略) -->
+    <section id="view-guide" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border-amber-500/25 space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/30 font-semibold">經典版・三轉上限 120</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-200 border border-red-500/30 font-semibold">建議等級 Lv.50 以上</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-200 border border-emerald-500/30 font-semibold">最多 30 人（建議 2～5 小隊）</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-amber-100 flex items-center gap-2.5">
+          <i data-lucide="book-open" class="w-7 h-7 text-amber-400"></i>炎魔（Zakum）遠征攻略手冊
+        </h1>
+        <p class="text-sm text-stone-300 leading-relaxed">整理前置任務流程、必帶補給、八隻手與本體三階段機制、職業分工建議與撿盔注意事項，開團前快速對照不翻車。</p>
+      </div>
+
+      <!-- 1. 前置任務 -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h2 class="text-lg font-bold text-amber-200 flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i>一、入場資格與前置任務（三階段）
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200">第一階段</span>
+              <span class="text-xs text-stone-400">廢棄礦坑試煉</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">前往冰原雪域長老宅找對應職業的三轉教官接任務，進入廢棄礦坑蒐集 <strong>7 把鑰匙</strong> 與 <strong>30 張紙條</strong>，組隊完成較省時。</p>
+          </div>
+          <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-200">第二階段</span>
+              <span class="text-xs text-stone-400">火山岩漿忍耐</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">完成 2 段跳躍忍耐任務並取得<strong>火山之心</strong>。建議關閉背景音樂以外的特效、保持網路穩定，落入岩漿後需注意補血。</p>
+          </div>
+          <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-200">第三階段</span>
+              <span class="text-xs text-stone-400">金牙兌換火焰之眼</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">蒐集 <strong>30 顆殭屍金牙</strong>（死礦／冰雪區域掉落）交給 NPC 兌換 <strong>火焰之眼</strong>（1 次可換 5 顆），完成後即可於「個人資料」勾選「已解前置」。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 戰前補給與準備 -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h2 class="text-lg font-bold text-sky-200 flex items-center gap-2">
+          <i data-lucide="backpack" class="w-5 h-5 text-sky-400"></i>二、開團前必備補給與準備
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-3.5 space-y-1">
+            <div class="font-bold text-red-300">火焰之眼（召喚物）</div>
+            <p class="text-stone-400">每場至少需要 1 顆，由主責團員於祭壇中央丟出召喚炎魔。</p>
+          </div>
+          <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-3.5 space-y-1">
+            <div class="font-bold text-emerald-300">萬能藥（解異常）</div>
+            <p class="text-stone-400">建議自備 100～200 瓶，解除封印、黑暗、虛弱與詛咒狀態。</p>
+          </div>
+          <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-3.5 space-y-1">
+            <div class="font-bold text-amber-300">超級藥水 / 濃縮藥水</div>
+            <p class="text-stone-400">本體大地震會打到剩 1 HP / 1 MP，建議設定寵物自動喝水或手動秒補。</p>
+          </div>
+          <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-3.5 space-y-1">
+            <div class="font-bold text-violet-300">召喚石 / 魔法石</div>
+            <p class="text-stone-400">祭司、法師與輔助職業必備，確保復活、祈禱與 buff 不斷檔。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 戰鬥階段機制 -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h2 class="text-lg font-bold text-red-200 flex items-center gap-2">
+          <i data-lucide="flame" class="w-5 h-5 text-red-400"></i>三、炎魔戰鬥階段與機制重點
+        </h2>
+        <div class="overflow-x-auto border border-stone-800 rounded-xl">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-stone-900 text-stone-400 text-xs">
+              <tr>
+                <th class="px-4 py-2.5 w-36">階段</th>
+                <th class="px-4 py-2.5">主要技能 / 威脅</th>
+                <th class="px-4 py-2.5">應對建議</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-800/80 text-stone-300">
+              <tr class="hover:bg-stone-800/30">
+                <td class="px-4 py-3 font-bold text-amber-200">八隻手臂階段</td>
+                <td class="px-4 py-3">分別具備補血、物防/魔防強化、火/冰/雷魔法、封印、黑暗與毒霧。</td>
+                <td class="px-4 py-3">先集火<strong>會補血與異常狀態的手臂</strong>，遠程職業站兩側高台安全輸出，祭司專注淨化與群補。</td>
+              </tr>
+              <tr class="hover:bg-stone-800/30">
+                <td class="px-4 py-3 font-bold text-orange-200">本體第 1 階段</td>
+                <td class="px-4 py-3">出現<strong>物理無效 / 魔法無效盾</strong>，搭配落石暈眩與召喚小怪。</td>
+                <td class="px-4 py-3">看到對應護盾立刻停手換目標清小怪；被落石打到立即確認血量避免連擊倒地。</td>
+              </tr>
+              <tr class="hover:bg-stone-800/30">
+                <td class="px-4 py-3 font-bold text-red-300">本體第 2～3 階段</td>
+                <td class="px-4 py-3">頻繁施放 <strong>1/1 全體大地震</strong>（血魔歸 1）、消除增益狀態（Dispel）與大量小怪。</td>
+                <td class="px-4 py-3">補好聖火後保持滿血，消技後立刻補上聖火與神聖之火；血量低於安全線的撿盔者退到安全區待命。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. 職業分工 & 撿盔注意事項 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <h2 class="text-lg font-bold text-emerald-200 flex items-center gap-2">
+            <i data-lucide="users" class="w-5 h-5 text-emerald-400"></i>四、經典職業分工建議
+          </h2>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-stone-300">
+            <li class="flex gap-2"><span class="text-amber-300 font-bold shrink-0">祭司（補）：</span><span>群補、淨化異常、祈禱與復活，建議每小隊配置 1 位核心補師。</span></li>
+            <li class="flex gap-2"><span class="text-red-300 font-bold shrink-0">龍騎士（火）：</span><span>全程維持<strong>神聖之火</strong>，大幅提升低等成員與遠程職業的生存率。</span></li>
+            <li class="flex gap-2"><span class="text-sky-300 font-bold shrink-0">近戰輸出：</span><span>十字軍／騎士／格鬥家負責貼身穩定輸出本體與清理地面小怪。</span></li>
+            <li class="flex gap-2"><span class="text-violet-300 font-bold shrink-0">遠程輸出：</span><span>遊俠／狙擊手／暗殺者／俠盜站高台或中距離爆發，注意護盾切換。</span></li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <h2 class="text-lg font-bold text-violet-200 flex items-center gap-2">
+            <i data-lucide="crown" class="w-5 h-5 text-violet-400"></i>五、撿盔與掉寶結算注意事項
+          </h2>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-stone-300">
+            <li class="flex gap-2"><span class="text-amber-300 font-bold shrink-0">1.</span><span><strong>事前確認背包：</strong>撿盔團員至少保留 2 格以上裝備欄，並先關閉會自動撿取垃圾的寵物。</span></li>
+            <li class="flex gap-2"><span class="text-amber-300 font-bold shrink-0">2.</span><span><strong>確認撿盔順序：</strong>開打前由團長於「開團前檢核清單」確認順序與分配方式，避免誤撿。</span></li>
+            <li class="flex gap-2"><span class="text-amber-300 font-bold shrink-0">3.</span><span><strong>結算透明紀錄：</strong>通關後至該遠征團的「掉寶結算 / 寶物領收 / 費用繳納」分頁登記並核對完成狀態。</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <!-- TAB: MY RAIDS & SIGNUPS -->
     <section id="view-mine" class="hidden space-y-6">
@@ -522,7 +658,7 @@ const HEADERS = {
     // Backend Adapter: GAS vs Local Demo DB (v4)
     // =========================================================================
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
-    const STORAGE_KEY = 'zakum_expedition_demo_v11';
+    const STORAGE_KEY = 'zakum_expedition_demo_v12';
     const CHECKLIST_MANUAL = [
       { key: 'channel', label: '已確認集合頻道與集合時間' },
       { key: 'potions', label: '已確認藥水與萬能藥攜帶齊全' },
@@ -563,9 +699,9 @@ const HEADERS = {
           { userId: 'U-demo001', username: 'demo', passwordHash: simpleHash('123456', 'saltDemo'), salt: 'saltDemo', role: 'user', discordId: 'dragon#7788', avatar: '' }
         ],
         characters: [
-          { charId: 'C-admin01', userId: 'U-admin01', ign: '系統管理員', job: '龍騎士（火）', level: 120, guild: '炎魔指揮部', note: '總團長管理號' },
-          { charId: 'C-demo01', userId: 'U-demo001', ign: '火焰龍騎士', job: '龍騎士（火）', level: 115, guild: '烈焰同盟', note: '主號・聖火' },
-          { charId: 'C-demo02', userId: 'U-demo001', ign: '祈禱小天使', job: '祭司（補）', level: 108, guild: '烈焰同盟', note: '分身・補師' }
+          { charId: 'C-admin01', userId: 'U-admin01', ign: '系統管理員', job: '龍騎士（火）', level: 120, guild: '炎魔指揮部', preQuest: '是', note: '總團長管理號' },
+          { charId: 'C-demo01', userId: 'U-demo001', ign: '火焰龍騎士', job: '龍騎士（火）', level: 115, guild: '烈焰同盟', preQuest: '是', note: '主號・聖火' },
+          { charId: 'C-demo02', userId: 'U-demo001', ign: '祈禱小天使', job: '祭司（補）', level: 108, guild: '烈焰同盟', preQuest: '否', note: '分身・補師' }
         ],
         raids: [
           { raidId: 'R-001', title: '週六晚間炎魔速刷團（缺 1 祭司 1 撿盔）', hostUserId: 'U-demo001', hostIgn: '火焰龍騎士', date: tomorrow, time: '21:00', minLevel: 95, maxMembers: 12, lootRule: '依職業認領', status: '招募中', checklist: ['channel'], createdAt: '2026-12-18 20:00:00' },
@@ -680,10 +816,10 @@ const HEADERS = {
           if (f.charId) {
             const target = myChars.find(c => c.charId === f.charId);
             if (!target) return { ok: false, error: '找不到此角色' };
-            target.ign = ign; target.job = f.job; target.level = level; target.guild = String(f.guild || '').trim(); target.note = String(f.note || '').trim();
+            target.ign = ign; target.job = f.job; target.level = level; target.guild = String(f.guild || '').trim(); target.preQuest = (f.preQuest === true || f.preQuest === '是' || f.preQuest === 'on') ? '是' : '否'; target.note = String(f.note || '').trim();
           } else {
             if (myChars.length >= MAX_CHARS) return { ok: false, error: `每個帳號最多只能建立 ${MAX_CHARS} 支角色` };
-            db.characters.push({ charId: 'C-' + Math.random().toString(36).slice(2, 9), userId: user.userId, ign, job: f.job, level, guild: String(f.guild || '').trim(), note: String(f.note || '').trim() });
+            db.characters.push({ charId: 'C-' + Math.random().toString(36).slice(2, 9), userId: user.userId, ign, job: f.job, level, guild: String(f.guild || '').trim(), preQuest: (f.preQuest === true || f.preQuest === '是' || f.preQuest === 'on') ? '是' : '否', note: String(f.note || '').trim() });
           }
           saveDemoDB(db);
           return { ok: true, characters: db.characters.filter(c => c.userId === user.userId) };
@@ -1153,7 +1289,7 @@ const HEADERS = {
         tab = 'lobby';
       }
       state.tab = tab;
-      ['lobby', 'raid-detail', 'mine', 'profile', 'admin', 'gas'].forEach(t => {
+      ['lobby', 'guide', 'raid-detail', 'mine', 'profile', 'admin', 'gas'].forEach(t => {
         const el = document.getElementById('view-' + t);
         if (el) el.classList.toggle('hidden', t !== tab);
       });
@@ -2622,6 +2758,7 @@ const HEADERS = {
                       <div class="text-base font-black text-[#3e230d]">${escapeHtml(c.ign)}</div>
                       <div class="text-xs font-bold text-[#7c4d25] mt-0.5">${escapeHtml(c.job)}</div>
                       ${c.guild ? `<span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-[#e0f2fe] border border-[#38bdf8] text-[#0369a1] text-[11px] font-bold">&lt;${escapeHtml(c.guild)}&gt;</span>` : ''}
+                      <span class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${c.preQuest === '是' ? 'bg-[#dcfce7] border-[#22c55e] text-[#15803d]' : 'bg-[#fef3c7] border-[#f59e0b] text-[#92400e]'}">${c.preQuest === '是' ? '✓ 已解前置' : '○ 未解前置'}</span>
                       ${c.note ? `<div class="text-[11px] text-[#735131] mt-1.5">${escapeHtml(c.note)}</div>` : ''}
                     </div>
                   </div>
@@ -2663,6 +2800,10 @@ const HEADERS = {
                     <div><label class="block text-xs font-bold text-[#5a3719] mb-1">備註（選填）</label><input name="note" value="${escapeHtml(editingChar ? editingChar.note : '')}" placeholder="例：主號 / 可放聖火" class="maple-input w-full rounded-xl px-3 py-2 text-sm" /></div>
                     <button type="submit" class="maple-btn py-2.5 px-4 rounded-xl text-sm font-black">${editingChar ? '儲存變更' : '+ 建立角色'}</button>
                   </div>
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#fef3c7]/70 hover:bg-[#fef3c7] border border-[#d6b27c] rounded-xl px-3.5 py-2 text-xs font-bold text-[#5a3719] transition-colors">
+                    <input type="checkbox" name="preQuest" value="是" ${editingChar && editingChar.preQuest === '是' ? 'checked' : ''} class="w-4 h-4 accent-[#d9640b] rounded" />
+                    <span>已完成炎魔前置任務（廢棄礦坑試煉・忍耐・金牙兌換火眼）</span>
+                  </label>
                 </form>
               `}
             </div>
@@ -2801,6 +2942,8 @@ const HEADERS = {
       if (saveForm) saveForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const payload = Object.fromEntries(new FormData(saveForm).entries());
+        const pqBox = saveForm.querySelector('input[name="preQuest"]');
+        payload.preQuest = pqBox && pqBox.checked ? '是' : '否';
         if (state.editingCharId) payload.charId = state.editingCharId;
         const res = await api.call('saveCharacter', state.token, payload);
         if (res.ok) { state.characters = res.characters; state.editingCharId = null; showToast(payload.charId ? '角色資料已更新' : '新角色建立成功！', 'success'); refreshAll(); }
