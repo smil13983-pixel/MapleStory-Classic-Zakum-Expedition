@@ -479,16 +479,7 @@
         </button>
       </div>
       <form id="loginForm" class="p-6 space-y-4">
-        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span>管理員：<code class="font-bold text-red-300">admin</code> / <code class="font-bold text-red-300">2468</code></span>
-            <button type="button" id="fillAdminBtn" class="px-2.5 py-1 rounded-lg bg-red-500/25 hover:bg-red-500/35 text-red-100 font-semibold shrink-0">填入管理員</button>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-amber-500/15">
-            <span>一般測試：<code class="font-bold">demo</code> / <code class="font-bold">123456</code></span>
-            <button type="button" id="fillDemoBtn" class="px-2.5 py-1 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 text-amber-100 font-semibold shrink-0">填入測試帳</button>
-          </div>
-        </div>
+        
         <div>
           <label class="block text-xs font-medium text-stone-300 mb-1.5">登入帳號</label>
           <input name="username" required placeholder="請輸入帳號" class="w-full bg-stone-900 border border-stone-700 focus:border-amber-500 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
@@ -3196,8 +3187,8 @@ const HEADERS = {
 
       document.getElementById('authTabLogin').addEventListener('click', () => switchAuthTab('login'));
       document.getElementById('authTabRegister').addEventListener('click', () => switchAuthTab('register'));
-      document.getElementById('fillAdminBtn').addEventListener('click', () => { const f = document.getElementById('loginForm'); f.username.value = 'admin'; f.password.value = '2468'; });
-      document.getElementById('fillDemoBtn').addEventListener('click', () => { const f = document.getElementById('loginForm'); f.username.value = 'demo'; f.password.value = '123456'; });
+      
+      
 
       document.getElementById('loginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
